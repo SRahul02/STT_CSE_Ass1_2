@@ -1,0 +1,2198 @@
+Hash,Message,Parent Hashes,Is Merge Commit,Modified Files
+eec9256a42c1f759ae35a0cdde6e7407803f9cfd,Bugfix: avoid decoding partial utf-8 characters,6c596f4f5a8198a6b2448b4c3044a8d221b4b166,False,llama.py
+b93675608a1bf6a164981dbafd95adec51648c94,Handle errors returned by llama.cpp,bcde1f19b7f8c46ac2907169f3c5afcfa47a60e7,False,llama.py
+4da5faa28b53d867230ba91bffa106ea8480edb6,Bugfix: cross-platform method to find shared lib,b93675608a1bf6a164981dbafd95adec51648c94,False,llama_cpp.py
+1545b22727f53abcf42b8737e1eea21fca34a50a,Fix array type signatures,4b9eb5c19e1e6c5d31ca138844237df9f396b029,False,llama_cpp.py
+670d3900014730ff80fe1a23284158fb981da543,Fix ctypes typing issue for Arrays,1545b22727f53abcf42b8737e1eea21fca34a50a,False,llama_cpp.py
+49c8df369a61d32652d7bcbd958debdbf08a1fea,Fix type signature of token_to_str,670d3900014730ff80fe1a23284158fb981da543,False,llama_cpp.py
+f28bf3f13d4f024c32d50f67f311f3022d233e26,Bugfix: enable embeddings for fastapi server,c25b7dfc8686f43666b3f54bf1fd5382857a5ccc,False,fastapi_server.py
+eef627c09c16cde2ccce216c4780f8967877005e,Fix example documentation,a83663982289b64eb6bc0a568a80790b8ff2e9e4,False,llama.py
+4f509b963ecc760b9d65edac674288b15d128eed,Bugfix: Stop sequences and missing max_tokens check,42dd11c2b41af51fa4c0d52eff35992e62541945,False,llama.py
+a40476e299e9468f4be69a075c028b005a5812f8,"Update llama_cpp.py
+
+Make shared library code more robust with some platform specific functionality and more descriptive errors when failures occur",b9a4513363267dcc1f4b77d709ac3333fc889c6e,False,llama_cpp.py
+1d9a988644e3e3b21bfc0b77674c52f29135d697,"Merge pull request #10 from MillionthOdin16/patch-1
+
+Improve Shared Library Loading Mechanism","b9a4513363267dcc1f4b77d709ac3333fc889c6e, a0758f007747487902f84aacbac011c8bfbf9453",True,
+ae004eb69e75d4da8a717c00ae7ac42952abf07d,Fix #16,7d1977e8f04ac7db789d3babf78d06f4dcdd9000,False,llama.py
+05eb2087d8d5a19e76e1d889a9a2513faf4e488a,Small fixes for examples,caf3c0362b95202420d90d19d72daaf2c759f7dc,False,"high_level_api_inference.py, high_level_api_streaming.py"
+da5a6a708924eeb48c845c88d98999d6bb5feff3,"Added instruction mode, fixed infinite generation, and various other fixes",0b32bb3d43638b8cd606df0c83f89fdcede7ed1c,False,low_level_api_chatllama_cpp.py
+9cde7973ccc2f823fd518b8dadb7c395175c6697,Fix stripping instruction prompt,da5a6a708924eeb48c845c88d98999d6bb5feff3,False,low_level_api_chatllama_cpp.py
+c862e8bac523e1bcf6b92e058741a81905ebab96,Fix repeating instructions and an antiprompt bug,9cde7973ccc2f823fd518b8dadb7c395175c6697,False,low_level_api_chatllama_cpp.py
+5075c16fccae6a2ce8fc894caaaf93f013b4a6fc,Bugfix: n_batch should always be <= n_ctx,248b0566fa4379fc010fe228807e1d7ed6023296,False,llama.py
+51dbcf2693570ae8dfaee7b058746cd32dc84da7,Bugfix: wrong signature for quantize function,8279fb7d929ce25734ed410048907e7072528e2b,False,llama_cpp.py
+4d015c33bd36d0bc762d588e18ed59a6ca65d8e5,Fix syntax error,47570df17b23a0c019bb997d33be3da9943786f7,False,test.yaml
+7643f6677dc9d028054757c37b1b49818f442f6e,Bugfix for Python3.7,4d015c33bd36d0bc762d588e18ed59a6ca65d8e5,False,llama_types.py
+283e59c5e9d1d44916b2349660b3eee3c34a4bb4,Fix bug in init_break not being set when exited via antiprompt and others.,99ceecfccd3749291193d880047b238e2a18f2f8,False,low_level_api_chatllama_cpp.py
+1e90597983e8273568e1d50c90e471c5290d3822,Add pydantic dep. Errors if pedantic isn't present. Also throws errors relating to TypeDict or subclass() if the version is too old or new...,267d3648fc0b81b6ec482bf227746d2bc5191d49,False,setup.py
+c283edd7f29acef7c24755da638c418cb69a22f1,"Set n_batch to default values and reduce thread count:
+
+Change batch size to the llama.cpp default of 8. I've seen issues in llama.cpp where batch size affects quality of generations. (It shouldn't) But in case that's still an issue I changed to default.
+
+Set auto-determined num of threads to 1/2 system count. ggml will sometimes lock cores at 100% while doing nothing. This is being addressed, but can cause bad experience for user if pegged at 100%",b9b6dfd23fe467ec27401434da126aa5846e27cb,False,"fastapi_server.py, __main__.py"
+085cc92b1f1def4f13c39bdad4d00c87272a99a5,"Better llama.cpp interoperability
+Has some too many newline issues so WIP",283e59c5e9d1d44916b2349660b3eee3c34a4bb4,False,"__init__.py, common.py, __init__.py, low_level_api_chatllama_cpp.py"
+10c757111786966285eca6db88e037b7952764db,"Fixed too many newlines, now onto args.
+
+Still needs shipping work so you could do ""python -m llama_cpp.examples."" etc.",085cc92b1f1def4f13c39bdad4d00c87272a99a5,False,low_level_api_chatllama_cpp.py
+c2e690b3263406bf533e44adbfe57a3938e7e067,"Merge pull request #29 from MillionthOdin16/main
+
+Fixes and Tweaks to Defaults","38f7dea6ca318e62c9b8aab55435566d8e62616b, 2e91affea2640eb6ef51da85dc4b131528e78fe1",True,
+dd1c2986204340410d3af6dc38d034498150a1ec,Fix typo,baa825dacb3c5ce0c86650340af372f84be385f3,False,test.yaml
+d75196d7a1fca5dc4aaf52930365296017a30156,"Install with pip during build step
+
+Use setup.py install
+
+Upgrade version of setuptools
+
+Revert to develop
+
+Use setup.py build and pip install
+
+Just use pip install
+
+Use correct name in pyproject.toml
+
+Make pip install verbose",dd1c2986204340410d3af6dc38d034498150a1ec,False,"test.yaml, pyproject.toml"
+88c23d04a85e03ce7d0fea1bf042d60ddcab7546,Fix windows dll location issue,241722c9814fba181837a7dcc389190ac2807688,False,CMakeLists.txt
+edaaa1bd6303b6f8608e964ab2cce130177cc96f,Only build wheels on workflow dispatch,ae3e9c3d6f55591d2f8b3a0f1fb78f028a60f561,False,wheels.yaml
+38f442deb03974261a4495d93ee9d08f08126dac,Bugfix: Wrong size of embeddings. Closes #47,6d1bda443e2f52b080c4c9156d35ff693857609b,False,llama_cpp.py
+314ce7d1cc89e52c1f44d46b21b1282574319296,Fix cpu count default,3fbc06361f3cea76044118cece785c44883780b7,False,llama.py
+a79d3eb73227f28f52d8b20b9281b56c25ab321e,Fix workflow name,fda975e5a919538a86f74893cafb73d4cd9c672c,False,publish.yaml
+a984f55d796c610e184a8f34aa96a6cc58bf2b2e,Quickfix: forgot to clone submodules when building and publishing pypi package,196650ccb2a513165607b45de992aebd701ab850,False,"publish-to-test.yaml, publish.yaml, pyproject.toml, setup.py"
+0cccb41a8fa5e5890b4c4c773e931925db02b108,"Added iterative search to prevent instructions from being echoed, add ignore eos, add no-mmap, fixed 1 character echo too much bug",241d608bbb1a2817b4b14ef5b3cf65e0c681a850,False,"common.py, low_level_api_chat_cpp.py"
+cf339c9b3c4bc3588b313a07713af3dd5c3e3724,Better custom library debugging,4132293d2db5e30b4d69b3316efaea40d0a40fe8,False,llama_cpp.py
+a5554a2f025705f4d1b87188bf986603f5c8d8ed,"Merge pull request #61 from jm12138/fix_windows_install
+
+Add UTF-8 Encoding in read_text.","0460fdb9ce586b62c8291eb64ec92d963a1ec087, adfd9f681c756859f8e60c7f19ba7bd7fb6a67a1",True,
+2f9b6490059f57e15b13de71db3cc19381ed33ef,Style fix,6cf58765388b85329769cb78405c5e5ff74dc414,False,llama.py
+19598ac4e88619b67514b07b2df93e1b9a039df1,Fix threading bug. Closes #62,005c78d26c00ae5d7e10166993909a0e2ff4af8d,False,__main__.py
+26cc4ee029704976db08a5c67ab812200fcf2c9e,Fix signature for stop parameter,7dc0838fff5954957f4f0b585831ff8c6732d370,False,llama.py
+6c7cec0c65373d2892dbb23581af27ab407669d9,Fix completion request,6153baab2d2ac7a2c6ce9caa60474d84cf78dca6,False,__main__.py
+d7de0e8014d9b18cd7e1ede07c3ea786a532767e,Bugfix,e90e122f2a6970edb7d10d1b95e5e97932ef8e18,False,llama.py
+02f9fb82fbfe8b33dba3f39a81625837dca34e02,Bugfix,3cd67c7bd730a721dcea915042ad8568afe76111,False,llama.py
+89856ef00d377d0b63ce91fb3c5d184dcbfa9124,Bugfix: only eval new tokens,887f3b73ac16976d63c699adcb399ad63054ee74,False,llama.py
+53d17ad0033e99d9ac5c3fb4855710383fb1f202,"Fixed end of text wrong type, and fix n_predict behaviour",3bb45f16589cfe3649330f78114237f64c8f5080,False,"common.py, low_level_api_chat_cpp.py"
+4ce6670bbd28f05f28d7908f691a8ed370d7d262,"Merge pull request #87 from SagsMug/main
+
+Fix TypeError in low_level chat","eb7f278cc645ad85ad641713d423bc8193016fd2, 1b73a15e62ec672563905f11c1d512c5347799d4",True,
+d484c5634eed2b65cd6de2b3ff1e606031c1f67b,Bugfix: Check cache keys as prefix to prompt tokens,b75fa96bf7995e0f252ee7295262fb745f3d8290,False,llama.py
+c4a8491d42b3b93330408afc3cc2af31ae2fecb1,Fix decode errors permanently,1b73a15e62ec672563905f11c1d512c5347799d4,False,"low_level_api_chat_cpp.py, low_level_api_llama_cpp.py, llama.py"
+5f81400fcb2898e9eb6b13f32dc066052d7efeef,Also ignore errors on input prompts,3c130f00ca65943fc4ac3db7d11cf9ca83cd5c2a,False,"low_level_api_chat_cpp.py, llama.py, test_llama.py"
+3a987470261b26f7a005b784863b282645326dc6,"One day, i'll fix off by 1 errors permanently too",c39547a986540d1152493db45ed461dde04f0ffa,False,llama.py
+18a0c10032ef793b67bb8ea9e4ca9e3aaa791595,"Remove excessive errors=""ignore"" and add utf8 test",b7d14efc8b7b62d97ed66694b0dca0e1e3b3b2f6,False,"llama.py, test_llama.py"
+755f9fa45583396f479ff9ce28f338a9e8e48602,"Merge pull request #118 from SagsMug/main
+
+Fix UnicodeDecodeError permanently","523825e91d063119e50e1b813fbe971ad7efd13a, 18a0c10032ef793b67bb8ea9e4ca9e3aaa791595",True,
+55d6308537bfa5252dc09643e4fc16f139a0d150,Fix test dependencies,ccf1ed54aef8ba24aa3edcf85667302e72e44abb,False,test.yaml
+7837c3fdc7674c5954c0ce75186708fb7cfaaecb,Fix return types and import comments,55d6308537bfa5252dc09643e4fc16f139a0d150,False,llama_cpp.py
+9ff9cdd7fc6cc94fefae15cae97f2b38ee358d14,Fix import error,2f8a3adaa40a30531bb86c91649b0d2f6200fc61,False,app.py
+bf3d0dcb2cf855c8e68e4e09b2a3a4b6d48e85b1,Fix tests,5034bbf499d56ccfedefe932f4bf7e8c29e2e0c6,False,test.yaml
+b6747f722e473cb8380a3b8145704e18d8fc76b8,Fix logprob calculation. Fixes #134,c088a2b3a71d21b9c505300d9bbd37f07881ed25,False,llama.py
+9d60ae56f28c169337bc4aaf4090e28e78f411de,Fix whitespace,53c0129eb6aac3fad21b08a0f9bb05156834fcee,False,README.md
+dbbfc4ba2f8460e130dc268096f5906d3d22347b,"llama_cpp server: fix to ChatCompletionRequestMessage
+
+When I generate a client, it breaks because it fails to process the schema of ChatCompletionRequestMessage
+
+These fix that:
+- I think `Union[Literal[""user""], Literal[""channel""], ...]` is the same as Literal[""user"", ""channel"", ...]
+- Turns out default value `Literal[""user""]` isn't JSON serializable, so replace with ""user""",fa2a61e06569bb600d36d7ea5fee2ab456b3434d,False,"llama_types.py, app.py"
+46e3c4b84a66efff60dd882173c54acc56e06356,Fix,9eafc4c49aa4d1dbd3cf58c73c753382a821800f,False,test_llama.py
+e644e7591592ae0b9f5d6a0d2d4e50357b83d9e5,"Merge pull request #139 from matthoffner/patch-1
+
+Fix FTYPE typo","e9e0654aed80cd5bf8f9f23b16bb6dac76e2845a, f97ff3c5bbc2ac4ca5e96c793faf7f8a1d0bbc31",True,
+62de4692f227a6dc468ce2054bef09caa805b44a,Fix missing dependency,25062cecd36d6cfd7e54e25f805989735c642860,False,build-docker.yaml
+329297fafb4916951cf1c3146505a9501e986d95,Bugfix: Missing logits_to_logprobs,d594892fd425cb41b30e4cb31e3aa5ef1c16e681,False,llama.py
+97c6372350c57a4fffb6072cb299e5a9bd8b38dc,Rewind model to longest prefix.,cabd8b8ed1ee45a19baa9436668898bbe9471492,False,llama.py
+5be0efa5f8f98f4b889ca9869e5005ecb5f195d2,Cache should raise KeyError when key is missing,24fc38754b6da802ae5b32fb301e957868ec5e86,False,llama.py
+5e7ddfc3d6933471ba503477c0513a8987db4d9a,Fix llama_cpp types,b6a9a0b6ba74c8b539e98ec31fc6558563b20c96,False,llama_cpp.py
+6702d2abfdc313873931baa470b8b547dd825727,Fix candidates type,5e7ddfc3d6933471ba503477c0513a8987db4d9a,False,llama_cpp.py
+66e28eb548974fe50aa80b8593f77cff651959c6,Fix temperature bug,6702d2abfdc313873931baa470b8b547dd825727,False,llama.py
+40501435c12578fc0bc696c2bdc0bf63d0e15650,Fix: types,66e28eb548974fe50aa80b8593f77cff651959c6,False,llama_cpp.py
+3e28e0e50ccd7b579ae99b0fbe163fbed8888167,Fix: runtime type errors,e24c3d7447e158164397686bbecac2d22d8a75a1,False,llama_cpp.py
+98bbd1c6a8ea1f86c010583f6b1ab74996a1c751,Fix eval logits type,b5f3e746275bf231df544c60f30b80f537195af7,False,llama.py
+1895c1103379156f4bd2ae895cdab080ab9cd104,Rename postfix to suffix to match upstream,0e9f227afd4537018c7fe5c3018b22871708cb65,False,"Chat.py, common.py, low_level_api_chat_cpp.py"
+3ceb47b597a8819db3afa851df4ae3211f2cb680,Fix mirastat requiring c_float,9797394c81133eebb367bd0673b6c89eefd5a38e,False,low_level_api_chat_cpp.py
+fd80ddf703373f523bda4e62d24564fa8930f670,Fix a bug with wrong type,996f63e9e1804b2d9a91c5081665ea536a85542f,False,low_level_api_chat_cpp.py
+fdcab2286c8d9e91779590d6facb3aee34456169,"Bump mkdocs-material from 9.1.4 to 9.1.9
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.4 to 9.1.9.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.4...9.1.9)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",bcc4e631cbb0037b7f71fae1c3262034e7cae52c,False,"poetry.lock, pyproject.toml"
+2a21b8f69e7049f03a4ab3e0b5ec51d81456a796,"Bump mkdocs from 1.4.2 to 1.4.3
+
+Bumps [mkdocs](https://github.com/mkdocs/mkdocs) from 1.4.2 to 1.4.3.
+- [Release notes](https://github.com/mkdocs/mkdocs/releases)
+- [Commits](https://github.com/mkdocs/mkdocs/compare/1.4.2...1.4.3)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",d077e641f99bd1b6c31d26069779f24cf5cfdc0c,False,"poetry.lock, pyproject.toml"
+515d9bde7eb914993b267f81dd5b438f0dc3bead,Fixed somethings and activated cublas,aa203a0d651351f4c1604e3482f7a3a8ca1eabf7,False,"llama.py, setup.py, llama.cpp"
+bc853e3742fd2a4718bd66bd501bdb5ede50f6d3,Fix type for eval_logits in LlamaState object,ec617c04c13d20e40fbd9e68b248105adac21209,False,llama.py
+c76e0913bbc6a039f5456ca44f4d84966e5c14fd,Update issue templates,ec617c04c13d20e40fbd9e68b248105adac21209,False,"bug_report.md, feature_request.md"
+3fbda717904080ec0286fc13488e3318e3dec75e,Fix mlock_supported and mmap_supported return type,5a3413eee398ff36e0fb496a44e39d960f402a48,False,"llama_cpp.py, app.py"
+8dfde63255651f05e015df6dcfb614b2eac7c1f5,Fix return type,2753b853212bfb81a3643b69eb666443ad03d494,False,llama_cpp.py
+0e94a70de1727c8071d5802c34ad83a1fee987b0,Add in-memory longest prefix cache. Closes #158,8dfde63255651f05e015df6dcfb614b2eac7c1f5,False,llama.py
+a0b61ea2a7c27660bc1421802c327b379a47a7d7,Bugfix for models endpoint,e72f58614b35ae3f995fd46897f2272d8f23362c,False,app.py
+2c0d9b182cd417338a85396660d9828070b3373f,Fix session loading and saving in low level example chat,ed66a469c971b846ffe7cb7d0e8614ac4877e165,False,low_level_api_chat_cpp.py
+eaf9f19aa98fa93fb078f31c6f65ce176629f808,Fix lora,2c0d9b182cd417338a85396660d9828070b3373f,False,low_level_api_chat_cpp.py
+29f094bbcf21f24d6bdb1a4ee95d3a501387f08f,Bugfix: not falling back to environment variables when default is value is set.,6d69461ef55cccffd2b4ad2635081b31e7be6654,False,__main__.py
+b1489befda06ef15d224dc09fe8121e8c33ed1fe,"Bump mkdocs-material from 9.1.9 to 9.1.11
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.9 to 9.1.11.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.9...9.1.11)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",ed0f48b4bb8ccc26ff22732f9926a8a45b9b3352,False,"poetry.lock, pyproject.toml"
+82d138fe547b6013743f8b712d37097d5433176f,Fix: default repeat_penalty,a3cc7bf5b2d790d528d851db0dfb624a73953e6c,False,app.py
+cdeaded2516509b10e9494c2884dcef8b06a4fe2,Bugfix: Ensure logs are printed when streaming,3c96b43cf466961f04e2d1030517914bffe4216a,False,llama.py
+684d7c8c17a1c50cff2703ae5982390111c991dc,Fix docker command,fa1fc4ec427f92496e5f469fb799a18f877471b1,False,README.md
+c804efe3f01fed7f1a098c75f4972d9a7fba2f46,Fix obscure Wndows DLL issue. Closes #208,ceec21f1e990a1ec96704e0768a22822a26ce2be,False,llama_cpp.py
+cda9cecd5f29fd8c9a739eb0cad35b254a3e3432,"Merge pull request #212 from mzbac/patch-1
+
+chore: add note for Mac m1 installation","cbac19bf248671d26db373334a4ed82debe7bebd, 3718799b371b77d09a86d566f6a62badd3d64988",True,
+7526b3f6f96a859186855828615b9e9192f74902,"Bump mkdocs-material from 9.1.11 to 9.1.12
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.11 to 9.1.12.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.11...9.1.12)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",cda9cecd5f29fd8c9a739eb0cad35b254a3e3432,False,"poetry.lock, pyproject.toml"
+408dd14e5b0a5e9a4c03692c79e4538995ebb191,"Update README.md
+
+Fix typo.",e0cca841bf5f4794d20f8f09d1a3e017301745d9,False,README.md
+341c50b5b0b63a36c30f54f6e90b88e8a0956c15,Fix CMakeLists.txt,cbac19bf248671d26db373334a4ed82debe7bebd,False,CMakeLists.txt
+7e5524454052030b6ed31aa3fab28554955338a8,Fix top_k value. Closes #220,e37a808bc012bf660deb071e2126c38f92d7c2f3,False,llama.py
+f11e2a781c6f3a6de03d67a52fa529e6c147f1b3,Fix last_n_tokens_size,7e5524454052030b6ed31aa3fab28554955338a8,False,llama.py
+e9794f91f25db70b998a92e962404a7652eda5e5,Fixd CUBLAS dll load issue in Windows,1a13d76c487df1c8560132d10bda62d6e2f4fa93,False,llama_cpp.py
+47921a312ca60f09473a0a504dfb10029c1e07ad,"Merge pull request #225 from aneeshjoy/main
+
+Fixed CUBLAS DLL load issues on Windows","1a13d76c487df1c8560132d10bda62d6e2f4fa93, e9794f91f25db70b998a92e962404a7652eda5e5",True,
+17d4271b04cd5e11816d6623d7a5ef640a6bfbe4,Fix logprobs for completions and implement for streaming logprobs.,a634a2453b0088b0fcdcae7f936ccf8ca7f1a04b,False,llama.py
+a8cd169251cf6c8bfef2bfc397ddb89c19f6d3d9,Bugfix: Stop sequences can be strings,f0812c4d8c9985941286b8c99351663888ae8b12,False,"llama.py, app.py"
+01a010be521c076f851789ad56bec82284fdf96e,Fix llama_cpp and Llama type signatures. Closes #221,fb57b9470b4de3b4b16d31541f62cf3509de4c21,False,"llama.py, llama_cpp.py, test_llama.py"
+03e2947b03beb3954e128783b401ced6143c275d,Fix unnecessary memory allocation while sampling,fafe47114c22a9a1b316a81555e43a79bea2ede9,False,llama.py
+b895511ccae4f166c893d0a69c40643943640772,Fix penalize_nl,03e2947b03beb3954e128783b401ced6143c275d,False,llama.py
+8e41d724aba87e5e77dae0ca9c974a3d1748d513,"Bump httpx from 0.24.0 to 0.24.1
+
+Bumps [httpx](https://github.com/encode/httpx) from 0.24.0 to 0.24.1.
+- [Release notes](https://github.com/encode/httpx/releases)
+- [Changelog](https://github.com/encode/httpx/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/encode/httpx/compare/0.24.0...0.24.1)
+
+---
+updated-dependencies:
+- dependency-name: httpx
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",4f7a6daa25f240cb914a1ce1ba1ebdb0ff49ceb3,False,"poetry.lock, pyproject.toml"
+2240b949ae0df0832a2c860710a5e379a2dda2cb,"Bump mkdocs-material from 9.1.12 to 9.1.14
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.12 to 9.1.14.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.12...9.1.14)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",01c79e7bf192cdb65bd3cdfbcb869c439f1222ca,False,"poetry.lock, pyproject.toml"
+327eedbfe16d950fc32d6e7a5573fd7f81cbbc74,"fix ""from_bytes() missing required argument 'byteorder'""",e5d596e0e922efe45b5a152d934431520116300a,False,low_level_api_chat_cpp.py
+d6a7adb17aa84b0be9a48e59a4d18295166bbfef,"fix ""missing 1 required positional argument: 'min_keep'""",e5d596e0e922efe45b5a152d934431520116300a,False,low_level_api_chat_cpp.py
+c05fcdf42f991d5c43dea3377dc1529adcd45167,Fixed none value of logits processors.,5bb780d455d4158870c231a7fde1fa16863361f1,False,llama.py
+c2585b68894102ace0cb0c54dc812e27c36482b9,Fixed list elements typing,da463e6c8c3c09c7a32bf25d924974d74f3d2776,False,llama.py
+0d2cc21202620e92fd152981c6b7ecc0190a6124,Fixed repeated imports,ed19071ef8439d876bde415852cd53ba0a863ebd,False,hug_model.py
+f74b90ed6767957ac0eb1b5364196a22e10166de,Fix streaming hang on last token when cache is on.,5be8354e11e5b5cf99963eefc2c13541d60c0634,False,llama.py
+0fa2ec490396447afa2fc7da3dc5033759c888a6,low_level_api_chat_cpp.py: Fix missing antiprompt output in chat.,433a2e3e8a518bfb0eff21af23933014ce7a5b20,False,low_level_api_chat_cpp.py
+4c1b7f7a76df3459c958a9da640b84fac2110c86,Bugfix for logits_processor and stopping_criteria,433a2e3e8a518bfb0eff21af23933014ce7a5b20,False,llama.py
+d78453c04532482b4bee78f6e2c4b89aad154133,"Merge pull request #264 from dmahurin/fix-min-keep
+
+fix ""missing 1 required positional argument: 'min_keep'""","4c1b7f7a76df3459c958a9da640b84fac2110c86, d6a7adb17aa84b0be9a48e59a4d18295166bbfef",True,
+34ad71f448a589f792f07415912d27c94344e6e7,"Merge pull request #274 from dmahurin/fix-missing-antiprompt
+
+low_level_api_chat_cpp.py: Fix missing antiprompt output in chat.","d78453c04532482b4bee78f6e2c4b89aad154133, 0fa2ec490396447afa2fc7da3dc5033759c888a6",True,
+2adf6f3f9ab26bba0069a0d60bb555010dcc2ade,"Merge pull request #265 from dmahurin/fix-from-bytes-byteorder
+
+fix ""from_bytes() missing required argument 'byteorder'""","34ad71f448a589f792f07415912d27c94344e6e7, 327eedbfe16d950fc32d6e7a5573fd7f81cbbc74",True,
+8f35bddd7eab82b2609c61d76e74a4509b57c26b,Fix stop sequence performance bug.,00ea3af51b7f93495a852288487b378455a024d5,False,"CHANGELOG.md, llama.py"
+38b918503f0ab53036d518a57f232581856a2d02,"Bump mkdocs-material from 9.1.14 to 9.1.15
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.14 to 9.1.15.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.14...9.1.15)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",b61b016585e77d570c2f3a7d7ccf5198819e1f21,False,"poetry.lock, pyproject.toml"
+9dd8cf34726b839222af45684701ee63bb6cd535,"Update bug_report.md
+
+- Added section on how to repro using llama.cpp in ./vendor/llama.cpp
+- Added a few more example environment commands to aid in debugging.",828f9ec01583eb7c08603506bc2b75c7523b2257,False,bug_report.md
+232880cbc677db1998afa240c25e58090f399072,"Merge pull request #297 from gjmulder/update-issue-tmpl-llamacpp-repro
+
+Update bug_report.md","cb0bcdbbb7bbcb4182cbb8106b8e183c9da70481, 9dd8cf34726b839222af45684701ee63bb6cd535",True,
+d4eef735d9d70cf1d8a9e098914b16ccf70f06fe,Fixed .gitignore to ignore any downloaded model .bin files. Cleaned up README.md again,f24e7a7e5229448ba64ab819287d07887567840d,False,".gitignore, README.md"
+30d32e996b3bbb4ad641ab275cf1d985f950d1cd,More README.md corrections and cleanup,d4eef735d9d70cf1d8a9e098914b16ccf70f06fe,False,README.md
+fa7285c51f0e4efcbbe5d9ab75d183e485f80ff8,"Bump scikit-build from 0.17.5 to 0.17.6
+
+Bumps [scikit-build](https://github.com/scikit-build/scikit-build) from 0.17.5 to 0.17.6.
+- [Release notes](https://github.com/scikit-build/scikit-build/releases)
+- [Changelog](https://github.com/scikit-build/scikit-build/blob/main/CHANGES.rst)
+- [Commits](https://github.com/scikit-build/scikit-build/compare/0.17.5...0.17.6)
+
+---
+updated-dependencies:
+- dependency-name: scikit-build
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",40276cb417ca84bbdd84fbbb7611975c6272ae04,False,"poetry.lock, pyproject.toml"
+5702d30a83a279075a7bcd5f66f451efcbe90980,"Bump typing-extensions from 4.6.2 to 4.6.3
+
+Bumps [typing-extensions](https://github.com/python/typing_extensions) from 4.6.2 to 4.6.3.
+- [Changelog](https://github.com/python/typing_extensions/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/python/typing_extensions/compare/4.6.2...4.6.3)
+
+---
+updated-dependencies:
+- dependency-name: typing-extensions
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",2f42d6b5132045f4613cbe637b2e473f73e68a24,False,"poetry.lock, pyproject.toml"
+8b4968ea673b9cb7a218712d4bf2c74703ac95b8,Fix resize issue. Closes #330,cc8858a413f80f0c09550f11c5f4f0104d80f295,False,llama.py
+0e156ffd6687251973b892b4f470eeee05bcc6b7,Fix changelog format,d508573fb4624a80df1c2d0142434b9d0fb6c0fc,False,CHANGELOG.md
+0c421685084415229ae2689fb399ce55e73d9daf,Fix cache implementation breaking changes,90874c01cde6df7031ff382646c9ebabfabe2afc,False,"llama.py, app.py"
+0da655b3be172b7fa91d1eca09aeccfc4dc8e458,Temporarily disable cache until save state bug is fixed.,be0403da98b7c035c1942e05852b3583463f0241,False,"CHANGELOG.md, llama.py"
+d4aed351e3a2b1a5ea303dae2b0d5853cfe30e96,Run on workflow_dispatch,2fdd873125e907ff16470899dc0c925c839d562d,False,test-pypi.yaml
+3ea31930e57a45a0806488950e841efbb575369a,fixes abetlen/llama-cpp-python #358,ad4479e609819df9d7c07d1a2a444dece459de62,False,"__main__.py, app.py"
+3129a0e7e581f6edd29a497a13ab014687867134,correction to add back environment variable support <3 docker,3ea31930e57a45a0806488950e841efbb575369a,False,__main__.py
+613dd70c8a9e54c373428055102283fdd468f09b,"Update README.md
+
+Fixes typo in README",ad4479e609819df9d7c07d1a2a444dece459de62,False,README.md
+10b0cb727b249050e16edc8c14c1526cbea0e500,"fix: Make LLamaState pickable for disk cache
+
+I fixed the issue by making the saved state a bytes object instead of the ctypes one which can't be pickled.",ad4479e609819df9d7c07d1a2a444dece459de62,False,llama.py
+fe41cb9043e4ca54e7a0989baae68eb5b730a0b4,"Bump pytest from 7.3.1 to 7.3.2
+
+Bumps [pytest](https://github.com/pytest-dev/pytest) from 7.3.1 to 7.3.2.
+- [Release notes](https://github.com/pytest-dev/pytest/releases)
+- [Changelog](https://github.com/pytest-dev/pytest/blob/main/CHANGELOG.rst)
+- [Commits](https://github.com/pytest-dev/pytest/compare/7.3.1...7.3.2)
+
+---
+updated-dependencies:
+- dependency-name: pytest
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",e722bc703fee2d2589898d0c24c1fed71f224de8,False,"poetry.lock, pyproject.toml"
+6517900623dadbf590a4dd4f1a369e29ba0fa9cf,"Merge pull request #360 from Orfeous/main
+
+fixes abetlen/llama-cpp-python #358","4121d03c0a8de3f32efd5618b826eb6806142ee2, 3129a0e7e581f6edd29a497a13ab014687867134",True,
+243c6fdca037fa0fc2ad2d701f4acd2d085f5eb2,"Merge pull request #368 from mattdennewitz/patch-1
+
+Update README.md","4cefb70cd0eabb2782a12893f629284c1fb42fde, 613dd70c8a9e54c373428055102283fdd468f09b",True,
+fd9f294b3a5194844f50d3b77cc71c51b8ffbb52,Update llama.py: Added how many input tokens in ValueError exception,d938e5900369d4af2dfe86e1f51cd402cb58c87c,False,llama.py
+ff9faaa48b245e90f5cb4195cbe42d9a61422430,"Merge pull request #385 from nb-programmer/main
+
+Update llama.py: Added how many input tokens in ValueError exception","37d5192a92a9e3a861027af03dab7a792436fad7, fd9f294b3a5194844f50d3b77cc71c51b8ffbb52",True,
+d5974a1096860e13a7dd6c123bd4557497c6b70c,"Bump mkdocs-material from 9.1.15 to 9.1.16
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.15 to 9.1.16.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.15...9.1.16)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",92b0013427be9a1fcea29a3090aa51d0fd8fb35f,False,"poetry.lock, pyproject.toml"
+0952d533fee539f2559d123f49004241c5ded88b,"Merge pull request #415 from lexin4ever/patch-1
+
+server: pass seed param from command line to llama","3e7eae479631890196823324e0573416408f52a0, 282698b6d383e216e129856f25b0ca41348ad525",True,
+877ca6d01652220319c257978cd4e54bd1e77d5f,Merge branch 'main' into fix-state-pickle,"10b0cb727b249050e16edc8c14c1526cbea0e500, b6f9388436747057137e433691dbe8efe16c63e3",True,
+5eb4ebb0414ddd050d7cab31e42f3b38c22de559,Merge branch 'main' into fix-state-pickle,"877ca6d01652220319c257978cd4e54bd1e77d5f, 04d9218b92603a9e473ac41ee2d96467f2bbb98c",True,
+628e3fb3df5138fc18e4caa9ec5d9557cabb34e1,"Merge pull request #370 from Okabintaro/fix-state-pickle
+
+fix: Make LLamaState pickleable for disk cache","04d9218b92603a9e473ac41ee2d96467f2bbb98c, 5eb4ebb0414ddd050d7cab31e42f3b38c22de559",True,
+c9a8b7eb43267059080d747277f32cfa66203929,"Bump numpy from 1.24.3 to 1.24.4
+
+Bumps [numpy](https://github.com/numpy/numpy) from 1.24.3 to 1.24.4.
+- [Release notes](https://github.com/numpy/numpy/releases)
+- [Changelog](https://github.com/numpy/numpy/blob/main/doc/RELEASE_WALKTHROUGH.rst)
+- [Commits](https://github.com/numpy/numpy/compare/v1.24.3...v1.24.4)
+
+---
+updated-dependencies:
+- dependency-name: numpy
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",452929404fc407b060f87d6bddee4c6eb36c84dc,False,"poetry.lock, pyproject.toml"
+e03c3806f80c9bad3acba6d9c0baae5754a948fc,"Bump mkdocs-material from 9.1.16 to 9.1.17
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.16 to 9.1.17.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.16...9.1.17)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",e18fe74bd717dc10ab390f6a8c575445cf1d69fe,False,"poetry.lock, pyproject.toml"
+e34f4414cf36f24dbe83f2e4baa610f207b5eb4d,Hotfix: logits_all bug,4d1eb88b1375136bc2a37a58e927acfa50145804,False,llama.py
+485eee7bef0dabcb3dbf3cc7228bc3fa50e75713,"Update README.md
+
+Fix installation link in readme",c67f7863604eedbcb3e17884d1aa3354f7857cf9,False,README.md
+28ec88cfb4fcf6488bb67ae57199c76b3e5f3455,"Merge pull request #435 from vladkens/patch-1
+
+Update README.md","c67f7863604eedbcb3e17884d1aa3354f7857cf9, 485eee7bef0dabcb3dbf3cc7228bc3fa50e75713",True,
+c8d0647caa926efc76407ed4e4d20192e6ec540a,"Update README.md
+
+prevent not found errors",28ec88cfb4fcf6488bb67ae57199c76b3e5f3455,False,README.md
+9261a529165d1bea2bc810224aa3aa4dc71e69fe,"Bump mkdocs-material from 9.1.17 to 9.1.18
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.17 to 9.1.18.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.17...9.1.18)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",5e0a6b664d9be40cdd5d1b72bedf93dd46942e67,False,"poetry.lock, pyproject.toml"
+d270ec231ad620beeb20da93de3b05f7a2d55cb4,"Update macOS Metal GPU step 4
+
+* Update ""today"" to version 0.1.62
+* Fix numbering (there were 2 step 4's)",ca11673061ecd9198b4800f68073ae14d4440ecd,False,macos.md
+9e61661518d78973555cb0424d371e943674cd88,fix indexing token_logprobs after sorting,ca11673061ecd9198b4800f68073ae14d4440ecd,False,llama.py
+d6e6aad927690d4bb3229be3f7980a64e46d4866,bugfix: fix compatibility bug with openai api on last token,4f2b5d0b5321bedc879ee9b9a19ca15d18ddb995,False,"llama.py, llama_types.py"
+b8e0bed295e72e229f581632fd7a65789a28d333,"Merge pull request #453 from wu-qing-157/main
+
+Fix incorrect token_logprobs (due to indexing after sorting)","d6e6aad927690d4bb3229be3f7980a64e46d4866, 9e61661518d78973555cb0424d371e943674cd88",True,
+236c4cf442b9e48d95e44e747417fc773484a068,"Merge pull request #456 from AgentJ-WR/patch-1
+
+Show how to adjust context window in README.md","7952ca50c96fa3810f3195e5e21275ccf67ef07e, ea4fbadab39548673e2a835223968b023006e539",True,
+1f5e748a7e284c6376d637dd11e54be611972483,docker: fix docker build action args,9e153fd11d1de032181619206213504c3ade1068,False,build-docker.yaml
+6f70cc4b7dd950a95708ed7e7da9ac550e87a76c,bugfix: pydantic settings missing / changed fields,0f3c474a49af412117449b19a2844f84c23205ca,False,__main__.py
+a86bfdf0a50f23a6aebb3f095ada0afcf8791d6e,bugfix: truncate completion max_tokens to fit context length by default,6f70cc4b7dd950a95708ed7e7da9ac550e87a76c,False,llama.py
+7bb0024cd0c12d0d36207172410f13e1d343eeac,Fix uvicorn dependency,f6c9d17f6b29476bd0a2d51fbd949bd64e3a1b4f,False,setup.py
+de4cc5a233952e0dede642702f3170cd1bae5869,bugfix: pydantic v2 fields,896ab7b88a45768dcb0e6038ed6ec8cbdd88a634,False,app.py
+579f5262461bc631fa91d8a88c9c669de68e537d,Resolve merge conflicts,"9f21f548a5a61e96e637c6baea7596fd8cdc0b01, 6705f9b6c6b3369481c4e2e0e15d0f1af7a96eff",True,
+25b3494e11cc0a51bbfacc86353eabd9f1d6a147,Minor fix to tensor_split parameter,e6c67c8f7d0e6cb85e27a4efb53569a6c304a344,False,llama.py
+118b7f6d5c2cacab8d2c4a4c2d44b6a4eda03b37,fix: tensor_split should be optional list,25b3494e11cc0a51bbfacc86353eabd9f1d6a147,False,app.py
+e4f9db37db5dca97f22ec53e169ea047e23462c0,Fix context_params struct layout,bdf32df255104df1b45453431e9fa19a03220a8a,False,llama_cpp.py
+1551ba10bdefe1273b72a05abc662c845d96fdde,Added `RouteErrorHandler` for server,6d8892fe64ca7eadd503ae01f93fbcd9ff3806dd,False,"llama.py, app.py"
+792b981119d6ea38761eb9ce27633f8e8d30962d,Fix numpy dependency,19ba9d3845d4e4bbfdec3fd2dd346bc0c6d3653c,False,pyproject.toml
+36872620d03dee77117c34699aa007b81bb4e319,"Merge pull request #501 from a10y/patch-1
+
+Update install instructions for Linux OpenBLAS","a05cfaf815a86a3e1312c068a6059328d95f3c64, b6b2071180242ecd2a7466f5c1e60df06b6d49a2",True,
+a8551477f5c3786aaefbde4163c4a6ea0a0f4380,Update llama_cpp.py - Fix c_char_p to Array[c_char_p] and c_float to Array[c_float],5549a1cabd0dce7d539e5b0807f7a953c284209a,False,llama_cpp.py
+a9cb645495f33c31c7ca8e853bdcceb46be7ded5,"Merge pull request #511 from viniciusarruda/patch-1
+
+Update llama_cpp.py - Fix c_char_p to Array[c_char_p] and c_float to …","5549a1cabd0dce7d539e5b0807f7a953c284209a, a8551477f5c3786aaefbde4163c4a6ea0a0f4380",True,
+365d9a4367f8b6f872ac4788276c7dc6cc5502ec,"Merge pull request #481 from c0sogi/main
+
+Added `RouteErrorHandler` for server","a9cb645495f33c31c7ca8e853bdcceb46be7ded5, 1551ba10bdefe1273b72a05abc662c845d96fdde",True,
+28a111704b0b8d90c33cd3aa83a1bc4c3bf4fd5a,Fix compatibility with older python versions,d10ce627147b194f1bb1f143b99e345ab56a1ed4,False,app.py
+0687a3092b50a30fc02d43f7d32644da5444efef,Fix typo in 70B path,c7c700b0d4900f22f5990d565adc67d0b0af3b22,False,README.md
+d3bf7db2db291395fd06bec8439a6b73af40ed55,"Merge pull request #525 from Isydmr/patch-1
+
+Fix typo in model path","c7c700b0d4900f22f5990d565adc67d0b0af3b22, 0687a3092b50a30fc02d43f7d32644da5444efef",True,
+bfbbc8db149fa7d27b8e0e62d2efece0962cd00e,"Bump mkdocs-material from 9.1.18 to 9.1.19
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.18 to 9.1.19.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.18...9.1.19)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",7debb505ab658acdf808f4aad4d25c36e2aaf95b,False,"poetry.lock, pyproject.toml"
+3e77eea7ec4d5f2b98ec91248f3d85ea9489aa98,"Fix OpenBLAS Docker build
+
+Current build produces the following:
+`RuntimeError: Failed to load shared library '/usr/local/lib/python3.11/site-packages/llama_cpp/libllama.so': /usr/local/lib/python3.11/site-packages/llama_cpp/libllama.so: undefined symbol: cblas_sgemm`",ffa81218f64cfc636db84c931b9e177de8da6e53,False,Dockerfile
+d89bf8c0722e65ad1a46a8ac4495dbf57ddfcb18,"Merge pull request #536 from Isydmr/patch-2
+
+Fix OpenBLAS Docker build","ffa81218f64cfc636db84c931b9e177de8da6e53, 3e77eea7ec4d5f2b98ec91248f3d85ea9489aa98",True,
+abc538fcd55a79293f68bc46b8d078ee7b88bc66,fix: annoying bug where attribute exceptions were droining out file not found exceptions,ffa81218f64cfc636db84c931b9e177de8da6e53,False,llama.py
+4a2f41a80396bbefc9aec70ff47dc2ded28ac716,"Bump fastapi from 0.100.0 to 0.100.1
+
+Bumps [fastapi](https://github.com/tiangolo/fastapi) from 0.100.0 to 0.100.1.
+- [Release notes](https://github.com/tiangolo/fastapi/releases)
+- [Commits](https://github.com/tiangolo/fastapi/compare/0.100.0...0.100.1)
+
+---
+updated-dependencies:
+- dependency-name: fastapi
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",d89bf8c0722e65ad1a46a8ac4495dbf57ddfcb18,False,poetry.lock
+ecb72cc0a258da4220b28842edd68107f25c19b7,"Bump mkdocs-material from 9.1.19 to 9.1.21
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.1.19 to 9.1.21.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.1.19...9.1.21)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",d89bf8c0722e65ad1a46a8ac4495dbf57ddfcb18,False,"poetry.lock, pyproject.toml"
+0cc8d8282ab3ea2324fb0d48da1032c8c6f136c4,"Bump uvicorn from 0.23.1 to 0.23.2
+
+Bumps [uvicorn](https://github.com/encode/uvicorn) from 0.23.1 to 0.23.2.
+- [Release notes](https://github.com/encode/uvicorn/releases)
+- [Changelog](https://github.com/encode/uvicorn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/encode/uvicorn/compare/0.23.1...0.23.2)
+
+---
+updated-dependencies:
+- dependency-name: uvicorn
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",5011ef4fc65ca420debec6601f025959f248b125,False,"poetry.lock, pyproject.toml"
+60e85cbe4676ddfc5849d9b147de72f339516cde,Fix dev setup in README.md so that everyone can run it,91bf8fac1bc6f3de382429568611c8099bdd8224,False,README.md
+39978ccaf5b8ca85bc6b72d719e746ea305ad37f,"add `mul_mat_q` parameter
+
+This also fixes a crash when loading the 70b llama2 model on MacOS with
+metal and `n_gpu_layers=1`",91bf8fac1bc6f3de382429568611c8099bdd8224,False,llama_cpp.py
+097fba25e53866beb08d1cff250a00d75e178127,"Fixed spelling error ""lowe-level API"" to ""low-level API""",91bf8fac1bc6f3de382429568611c8099bdd8224,False,README.md
+0d7d2031a9401a483293d9e91749ee64a9f64d54,prevent memory access error by llama_grammar_free,b07713cb9f26d97e0d5f740e722e60ad0d7e9ddf,False,llama_grammar.py
+4cf2fc7d3d2635190f670eff41f0d1e52462f59c,"Bump mkdocs from 1.5.1 to 1.5.2
+
+Bumps [mkdocs](https://github.com/mkdocs/mkdocs) from 1.5.1 to 1.5.2.
+- [Release notes](https://github.com/mkdocs/mkdocs/releases)
+- [Commits](https://github.com/mkdocs/mkdocs/compare/1.5.1...1.5.2)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",91bf8fac1bc6f3de382429568611c8099bdd8224,False,"poetry.lock, pyproject.toml"
+dcc26f7f7870b822c933038855012eb57117a460,"Merge pull request #573 from mzen17/spelling-error-patch
+
+Fix typo ""lowe-level API"" to ""low-level API"" in the README","1dd4774ca9de1e6bdb3f6e13ef6d46f75700e49a, 097fba25e53866beb08d1cff250a00d75e178127",True,
+bf0c603c512444a83b2476fbd9c3f0e25949ac2e,Merge branch 'main' into fix-on-m1,"9f499af6b0253273d03834eac6b36c5767c57d48, 36041c8beceeaa7386fc6ce539877117da2fb8d8",True,
+1e844d323824fd5dc62906b005daeee7c6707efd,fix,843b7ccd902c97174a14ad56cfc70ef9cff6048d,False,llama.py
+88184ed217b62649eb458afe89a22ae86b289b5e,fix CJK output again,66fb0345e8ade77d8eb3ae8103d1954e9a88d7ef,False,llama.py
+d010ea70d20db9064e9c0c73cab36d611d4d35eb,"Fixed Cuda Dockerfile
+
+Previously models produced garbage output when running on GPU with layers offloaded.
+
+Similar to related fix on another repo: https://github.com/noneabove1182/koboldcpp-docker/commit/331326a0e340ac845855d346f730356b000650c7",66fb0345e8ade77d8eb3ae8103d1954e9a88d7ef,False,Dockerfile
+077f8ed23e8e282d94e12de32bf699f008a4b9fe,"Bump fastapi from 0.101.0 to 0.101.1
+
+Bumps [fastapi](https://github.com/tiangolo/fastapi) from 0.101.0 to 0.101.1.
+- [Release notes](https://github.com/tiangolo/fastapi/releases)
+- [Commits](https://github.com/tiangolo/fastapi/compare/0.101.0...0.101.1)
+
+---
+updated-dependencies:
+- dependency-name: fastapi
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",66fb0345e8ade77d8eb3ae8103d1954e9a88d7ef,False,poetry.lock
+e91969c88899bb81e03710fa06019c472b7926c3,"Bump sse-starlette from 1.6.1 to 1.6.5
+
+Bumps [sse-starlette](https://github.com/sysid/sse-starlette) from 1.6.1 to 1.6.5.
+- [Release notes](https://github.com/sysid/sse-starlette/releases)
+- [Changelog](https://github.com/sysid/sse-starlette/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/sysid/sse-starlette/compare/v1.6.1...v1.6.5)
+
+---
+updated-dependencies:
+- dependency-name: sse-starlette
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",66fb0345e8ade77d8eb3ae8103d1954e9a88d7ef,False,poetry.lock
+485ad97909383a10c0d23d6cf6cff7a9bacd07ec,"Bump pydantic-settings from 2.0.2 to 2.0.3
+
+Bumps [pydantic-settings](https://github.com/pydantic/pydantic-settings) from 2.0.2 to 2.0.3.
+- [Release notes](https://github.com/pydantic/pydantic-settings/releases)
+- [Commits](https://github.com/pydantic/pydantic-settings/compare/v2.0.2...v2.0.3)
+
+---
+updated-dependencies:
+- dependency-name: pydantic-settings
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",66fb0345e8ade77d8eb3ae8103d1954e9a88d7ef,False,poetry.lock
+a240aa6b25be46aca06a9f3d0fc5b28528385638,Fix typos in llama_grammar,6dfb98117e70ecf7d3877c98f23ffdd52c1d46d9,False,llama_grammar.py
+7ac73b8d94b843d3cf04a77f74a7f7fadee0bbd4,"Merge pull request #621 from c0sogi/main
+
+Fix typos in llama_grammar","6dfb98117e70ecf7d3877c98f23ffdd52c1d46d9, a240aa6b25be46aca06a9f3d0fc5b28528385638",True,
+4cf0461f97f4a13d51444b83fb2406bdd4deb3cf,"Merge pull request #598 from pradhyumna85/main
+
+Fixed Cuda Dockerfile","8fc3fa9f1cfa0d0d2e11e152ca7dd9d50cceef64, d010ea70d20db9064e9c0c73cab36d611d4d35eb",True,
+2a0844b19084167f3388ea6b18b9d87abc6641db,"Merge pull request #556 from Huge/patch-1
+
+Fix dev setup in README.md so that everyone can run it","876f39d751e1d09d267443aca805549ace31d560, 60e85cbe4676ddfc5849d9b147de72f339516cde",True,
+db982a861fe74ffa88af901cf8d3df07ae68f0e1,Fix,4ed632c4b352f80a8cd19ad5923e2981a2bb3c53,False,llama_cpp.py
+4100bdec31b3d8fc2b545e78965f3d6b679ec3a4,Fix issue of missing words due to buffer overflow,9ab49bc1d47a3da011107d0277184ab1948f1364,False,llama.py
+6e1a73b3f6aeb855c0b6689c87ea02f30047d44b,Merge branch 'main' into patch-1,"4100bdec31b3d8fc2b545e78965f3d6b679ec3a4, 4887973c2257437166d73cd2f34eb1fafcfca2e9",True,
+324af607316e0dd3cb030984ca4bd1b9797d55fa,"Merge pull request #644 from manasmagdum/patch-1
+
+Fix issue of missing words due to buffer overflow for Issue #642","4887973c2257437166d73cd2f34eb1fafcfca2e9, 6e1a73b3f6aeb855c0b6689c87ea02f30047d44b",True,
+20f4a5789d8ccaaa99f9286f5e57d09df82a7ba8,"Bump mkdocs-material from 9.2.0 to 9.2.5
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.2.0 to 9.2.5.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.2.0...9.2.5)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",4cd3e6be0c11ab7badbd99ded298a4b4a283d0c1,False,"poetry.lock, pyproject.toml"
+bae44ec8bfe4180af6d858463490d564d7b7c1ee,"Merge pull request #309 from MeouSker77/fix-CJK
+
+Fix CJK and emoji stream output","4114e11c07ee7f4780a92d625b21233e14647c07, 88184ed217b62649eb458afe89a22ae86b289b5e",True,
+3705a1ab1a391d80d3ebe53922f88ad3199e5797,"Bump diskcache from 5.6.1 to 5.6.3
+
+Bumps [diskcache](https://github.com/grantjenks/python-diskcache) from 5.6.1 to 5.6.3.
+- [Commits](https://github.com/grantjenks/python-diskcache/compare/v5.6.1...v5.6.3)
+
+---
+updated-dependencies:
+- dependency-name: diskcache
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",18337267c175f88c46fbad079a7c18da57e1b520,False,"poetry.lock, pyproject.toml"
+20ac434d0f887658755f5fbaf399e5a4dfc14e1d,Fix low level api examples,18337267c175f88c46fbad079a7c18da57e1b520,False,"README.md, low_level_api_chat_cpp.py, low_level_api_llama_cpp.py"
+da6e23afa0aa892d17e52d04bb110b10d856b911,"Bump pytest from 7.4.0 to 7.4.2
+
+Bumps [pytest](https://github.com/pytest-dev/pytest) from 7.4.0 to 7.4.2.
+- [Release notes](https://github.com/pytest-dev/pytest/releases)
+- [Changelog](https://github.com/pytest-dev/pytest/blob/main/CHANGELOG.rst)
+- [Commits](https://github.com/pytest-dev/pytest/compare/7.4.0...7.4.2)
+
+---
+updated-dependencies:
+- dependency-name: pytest
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",85cd3d9abf86ffea097a47a7bb65ae4cf3bf0639,False,"poetry.lock, pyproject.toml"
+d590a0a101c8f06130fff8be148be5255a3e5df1,"Bump fastapi from 0.103.0 to 0.103.1
+
+Bumps [fastapi](https://github.com/tiangolo/fastapi) from 0.103.0 to 0.103.1.
+- [Release notes](https://github.com/tiangolo/fastapi/releases)
+- [Commits](https://github.com/tiangolo/fastapi/compare/0.103.0...0.103.1)
+
+---
+updated-dependencies:
+- dependency-name: fastapi
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",85cd3d9abf86ffea097a47a7bb65ae4cf3bf0639,False,poetry.lock
+66c13082f5ef7a6659de8e089447bc78218abed8,"Bump mkdocs-material from 9.2.5 to 9.2.8
+
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.2.5 to 9.2.8.
+- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
+- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.2.5...9.2.8)
+
+---
+updated-dependencies:
+- dependency-name: mkdocs-material
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>",feee7dafc3677ee247e5bfb752dc3b53771372c9,False,"poetry.lock, pyproject.toml"
+6add80c0667d549b91cc95b088543e2fb1bd7f0f,"Merge pull request #684 from janvdp/main
+
+PR: [issue: 672] add __version__","8668f5938509293802838993b27936c49443f45f, b288b7f197021b463d3ed3144a5747c07a578659",True,
+b615fc3322f7855a569e456bda74eebc363cad5c,"Merge pull request #680 from jbochi/low_level_api
+
+Fix low level api examples","6add80c0667d549b91cc95b088543e2fb1bd7f0f, 20ac434d0f887658755f5fbaf399e5a4dfc14e1d",True,
+b053cf7b5013a2aa6296efb852e81c8840bfb0be,Fix typo,5458427e4c9f564dc0378cc305f45c8e4dbc4429,False,test.yaml
+d123129e63d585f28da663607e81868d9b0ef5ca,fix,dadfd9674535b8593784eb483e6eefdb462da3e6,False,CMakeLists.txt
+6e02525971e6af213b385812f43ced45b9224ec4,bugfix: remove git directories from source distribution to avoid build-info.h bug,c59f084005c4f5f0fabffd0011b26203055628b1,False,pyproject.toml
+ec1132008e43ea1bcc17112c518015c32cbd4dd8,"fix: only ignore c extension files installed in-source, avoids removing ggml-metal.metal from sdist",8ddf63b9c75c1f515930ab5e40a7c84145fbaec7,False,.gitignore
+759405c84bd601a38416d8febb5c632f04f5145e,Fix issue with Literal and Optional cli arguments not working. Closes #702,6cfc54284b99ef1bff8193e2d5e483dbd89ada02,False,__main__.py
+c4c440ba2dc86d9de728a751311fdd1c8e3756fa,Fix tensor_split cli option,203ede4ba2ae74c1dff03f3033227f828bc83c1c,False,"llama.py, __main__.py"
+c999325e8e4507f6c6249dd2fb8de7f8bf57f71e,Fix boolean cli flags,83764c5aee5d16b84c46b32c8be63b37e1a5e51f,False,__main__.py
+0449d29b9f940e437231a07b9d56550226558bac,Fix boolean env vars and cli arguments,58a6e42cc06d6cf6ad2bcb46e6e1627687d9695f,False,__main__.py
+22917989003c5e67623d54ab45affa1e0e475410,Fix dockerfiles to install starlette-context,65a2a200506806200aaa2bc27f18e576eaed687c,False,"Dockerfile, Dockerfile, Dockerfile"
+847466562573191efa655753d9252f308c4fbdb0,Update base_path to fix issue resolving dll in windows isolation container.,aa2f8a5008b8f64549a1b6559e06d726afc3e76d,False,llama_cpp.py
+dbd3a6d1ed8416a8fd800127251e730153afa305,Fix issue installing on m1 macs,482ecd79c94dbb68c1cf9b989c649001bfb794e0,False,CMakeLists.txt
+1ed0f3ebe16993a0f961155aa4b2c85f1c68f668,Bump scikit-build-core version to one that includes fix for windows cmake.,f7b785a00f8956921d5cef8ba544fba896ca1cd3,False,pyproject.toml
+a945404b4a40637a50edcada3c37e77dce248ff1,"Fix rope scaling defaults (#767)
+
+* Fix rope scale with backwards compatibility
+
+* Fix defaults
+
+* Fix op
+
+* Remove backwards compatibility
+
+* Check single val",a72efc77de29e5a0b551c2321e57ab68f79264cc,False,llama.py
+43f8fc371a24d256dc3b0642815e60b7140be2ea,Potential fix for pip install bug,386c88b68e835951bf26cc1f138e0a118cab6060,False,CMakeLists.txt
+39e5feb1385599a8fbc72ee67d782147d96dc55e,Fix quote issue,3c6e98f945b087a3ef6d517257da456a32da7170,False,publish-to-test.yaml
+541aaff45e36d576f8fab48e6d5fac1de3210923,Quote fix attempt #2,39e5feb1385599a8fbc72ee67d782147d96dc55e,False,publish-to-test.yaml
+b4939c2d99cb3b0e49bcaeee8731050deed9ccfe,Revert BUILD_NUMBER fix,541aaff45e36d576f8fab48e6d5fac1de3210923,False,CMakeLists.txt
+42bb721d64d744242f9f980f2b89d5a6e335b5e4,Fix bug in embedding,bca965325d236fe68c64d8f063b1887b111d81d8,False,llama.py
+d696251fbe40015e8616ea7a7d7ad5257fd1b896,Fix logits_all bug,6ee413d79e9aa321ed95c73f99474a0a13c1a170,False,llama.py
+d6a130a052db3a50975a719088a9226abfebb266,Print traceback on server error,43dfe1e2abef2ef0d873732ed65986eb9c3e379f,False,app.py
+a1ac19998014fa499271d382cb58b3316ec64f46,"Fix repeat greeting (#808)
+
+* fix repeated greeting
+
+* remove seperator between role and message",b50166500edaba65735c9024525d60bf1b515c7d,False,llama_chat_format.py
+09a8406c83aaa880a3e3d64c29561a51299b6bf6,"Fix streaming doesn't return finish reason (#798)
+
+When streaming the yield that contains the finish can be skipped. This change ensures that yield isn't skipped.",28c2b884e236e72011f0535ac6139b666a459250,False,llama.py
+25cb710281aaab55c27bb84b66d00e7509cf70d3,"Update llama_types.py (#849)
+
+Minor typo fix, funcion -> function",bdf5254658dcadb12b308a69d562bbdcdaf7a4d4,False,llama_types.py
+9c8f4dca5f5b46612a8006e2a43ad66973d18d11,"fixed Llama._create_completion suffix check, it can be either None or str instance (#854)",5f8f369d1b675f3a6df3fb25cfa63995ec8957ba,False,llama.py
+eefd76fe81cec84cf72b7cba8c7035f0402c5aba,llama: fix exception in Llama.__del__ (#846),3fc9147218ba503f0cfcd7f2f99b21c9a3e87fd0,False,llama.py
+7b136bb5b1fa8d1505724dc1a5a41e780f785b9f,"Fix for shared library not found and compile issues in Windows (#848)
+
+* fix windows library dll name issue
+
+* Updated README.md Windows instructions
+
+* Update llama_cpp.py to handle different windows dll file versions",eefd76fe81cec84cf72b7cba8c7035f0402c5aba,False,"README.md, llama_cpp.py"
+952e4cc3ceddc2b5df304eb9b8de70820bd9f686,Fix: use linux image for opencl test,8bf7fa6e5f527b4290e7e2a12aa368ee17bb7d1f,False,test.yaml
+4d4e0f11e292984320e59f1dc1ecf9a0cc437a75,"fix: tokenization of special characters: (#850)
+
+It should behave like llama.cpp, where most out of the box usages
+treat special characters accordingly",952e4cc3ceddc2b5df304eb9b8de70820bd9f686,False,"llama.py, app.py, test.py, test_llama.py"
+735522272baaf18417913da87a5965eb904684e5,Fix runner label,0feffb9c20d4bedc436138d4f3d3a2421a23e39f,False,test.yaml
+ddbd10c4426ac720fd5cb8ae9ee5ed9457b5d295,Fix clblast test,735522272baaf18417913da87a5965eb904684e5,False,test.yaml
+fa83cc5f9c8c0a7391c78afa5a4d25b0eb3e0090,"Update llama.cpp
+
+Fix build examples
+
+Exclude examples directory
+
+Revert cmake changes
+
+Try actions/checkout@v4
+
+Try to update submodules
+
+Revert
+
+Update llama.cpp
+
+Fix build examples
+
+Exclude examples directory
+
+Revert cmake changes
+
+Try actions/checkout@v4
+
+Try to update submodules
+
+Revert",ddbd10c4426ac720fd5cb8ae9ee5ed9457b5d295,False,"test.yaml, llama.py, llama_cpp.py, app.py, llama.cpp"
+011b95d7f34cbfc528af75a892757bd9a20838ab,Fix name 'open' is not defined exception. Closes #860,fa83cc5f9c8c0a7391c78afa5a4d25b0eb3e0090,False,utils.py
+ab028cb878412400b41b68b68460adeea6cb6fd8,"Migrate inference to llama_batch and llama_decode api (#795)
+
+* Add low-level batching notebook
+
+* fix: tokenization of special characters: (#850)
+
+It should behave like llama.cpp, where most out of the box usages
+treat special characters accordingly
+
+* Update CHANGELOG
+
+* Cleanup
+
+* Fix runner label
+
+* Update notebook
+
+* Use llama_decode and batch api
+
+* Support logits_all parameter
+
+---------
+
+Co-authored-by: Antoine Lizee <antoine.lizee@gmail.com>",f436e0c8727a89d1bc12ebb2ba17c39ce4daa574,False,"Batching.ipynb, llama.py, test_llama.py"
+be0add1b2ddb108fe80ef0720a031d20976482af,Fix type bug,e214a584227f0570f90b19c6a8c6efcfa0c8697b,False,llama.py
+aab74f0b2bd25cc2a9baeb743a2057dd5cada6e4,"Multimodal Support (Llava 1.5) (#821)
+
+* llava v1.5 integration
+
+* Point llama.cpp to fork
+
+* Add llava shared library target
+
+* Fix type
+
+* Update llama.cpp
+
+* Add llava api
+
+* Revert changes to llama and llama_cpp
+
+* Update llava example
+
+* Add types for new gpt-4-vision-preview api
+
+* Fix typo
+
+* Update llama.cpp
+
+* Update llama_types to match OpenAI v1 API
+
+* Update ChatCompletionFunction type
+
+* Reorder request parameters
+
+* More API type fixes
+
+* Even More Type Updates
+
+* Add parameter for custom chat_handler to Llama class
+
+* Fix circular import
+
+* Convert to absolute imports
+
+* Fix
+
+* Fix pydantic Jsontype bug
+
+* Accept list of prompt tokens in create_completion
+
+* Add llava1.5 chat handler
+
+* Add Multimodal notebook
+
+* Clean up examples
+
+* Add server docs
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",56171cf7bfe224c9ef951d47cfc76fe1424ecdd1,False,"CMakeLists.txt, server.md, Multimodal.ipynb, llama.py, llama_chat_format.py, llama_grammar.py, llama_types.py, llava_cpp.py, app.py, llama.cpp"
+3660230faa6ecfbbf7817a18bd00275d128103b9,Fix docs multi-modal docs,aab74f0b2bd25cc2a9baeb743a2057dd5cada6e4,False,server.md
+4852a6a39c7a72a46f6622f166f636a046ffcb91,Fix built in GBNF grammar rules,64f5153c350c8be37c7100a71b0c882a561b8b4e,False,llama_grammar.py
+ca4cb8835165d2347b0cab926f89ee8060780b99,Fix destructor NoneType is not callable error,01cb3a03818c644bccfaa7dc80a5366df46e204c,False,"llama.py, llama_chat_format.py, app.py"
+fb1f956a279a9ae7528dc77ea313a0263ec6104b,Fix server doc arguments (#892),80f4162bf44cbe6b7b22a3601236694706a4a11f,False,server.md
+b62c44983921197ed10a7d29dc4ba920e9979380,Bugfix: missing response_format for functionary and llava chat handlers,80f4162bf44cbe6b7b22a3601236694706a4a11f,False,llama_chat_format.py
+e7962d2c733cbbeec5a37392c81f64185a9a39e8,"Fix: default max_tokens matches openai api (16 for completion, max length for chat completion)",82072802ea0eb68f7f226425e5ea434a3e8e60a0,False,"llama.py, app.py"
+faeae181b1e868643c0dc28fcf039f077baf0829,Fix: json_schema_to_gbnf should take string dump of json schema as input,e7962d2c733cbbeec5a37392c81f64185a9a39e8,False,llama_grammar.py
+b84d76a844149216d511cfd8cdb9827148a1853c,Fix: add default stop sequence to chatml chat format,1b376c62b775b401653facf25a519d116aafe99a,False,llama_chat_format.py
+d9b38e3e3a28395203669ca99731b5f91aefad39,Potential bugfix for eval,52350cc9d74a3cc420120acdcb76ed6a090b1f6b,False,llama.py
+6f0b0b1b840af846938ed74d0e8170a91c40e617,Fix sampling bug when logits_all=False,d9b38e3e3a28395203669ca99731b5f91aefad39,False,llama.py
+e32ecb051687de4aa0257cb66d1f729f2337b115,Fix tests,6f0b0b1b840af846938ed74d0e8170a91c40e617,False,test_llama.py
+f3117c0cf691d99efa5a25965236a69998ec56a4,fix: openblas_simple missing pkg-config to build (#920),55efc9e6b2a07bffa5250903de79e5f4873ba73d,False,Dockerfile
+6dde6bd09ca1ac87bdbcb1da28dee57722e211f7,bug fixing (#925),f3117c0cf691d99efa5a25965236a69998ec56a4,False,"low_level_api_llama_cpp.py, low_level_api_llama_cpp.md"
+a34d48014192771d2e308a76c22f33bc0318d983,Fix #929,2c2afa320fe2189cf69b1dec8ece97a4c0c2e75c,False,llama.py
+b8438f70b58c1e4bbfb9581430ce4e032aaa3a8c,"Added support for min_p (#921)
+
+* Added support for min_p
+
+My small contribution to this great project.
+
+Ref: https://github.com/ggerganov/llama.cpp/pull/3841
+
+Closes: https://github.com/abetlen/llama-cpp-python/issues/911
+
+* Fix for negative temp (sample_softmax)",63fe1370ed79e933ac8ca2a3c467035dc06c86bb,False,"llama.py, llama_chat_format.py, app.py"
+422ebc89ce45af63c5f919da74ea68188ef70c1c,Fix: Add logit_bias to all completion api methods,79efc85206517a707ad2fe5394277f4595773360,False,llama.py
+128dc4731fa846ead7e684a137ca57d8931b8899,Fix #569,7a3f87846ba404ec573e10a022d12449c4dc7ab1,False,app.py
+8b6ca22846ab78638153df811aac1f0e66db5f30,Fix type warnings for json schema grammar converter,230fc8b5352c2d64ff554ffa30a2704555532f08,False,llama_grammar.py
+1ff2c927200df94099d8560ac6686a6192247c3b,docs: minor indentation fix,68238b7883e0fff86d310f9ef2a0761ccdf899f7,False,README.md
+f336eebb2f7effe62ea2f993a86903117f760a89,docs: fix 404 to macos installation guide. Closes #861,1ff2c927200df94099d8560ac6686a6192247c3b,False,README.md
+602ea64ddd1ab6af9aa141c116617eaf02e2e3fd,docs: Fix whitespace,971864ce92ee6ec35f9b2f2c3038bdee07c1d1e7,False,README.md
+e349f314b490cdf041a4579a3a6885fbe42a831f,docs: Fix API Reference page,b6bb7ac76a6526bf62049f5252a9e07c8a0bcd3b,False,api-reference.md
+31cf0ec680b0af4fd24e5b62d8725a88f62fc958,docs: Fix mkdocstrings heading level,e349f314b490cdf041a4579a3a6885fbe42a831f,False,mkdocs.yml
+6aab77de04c602cf00ded0cc7664c16261944b11,docs: Fix module import bug,c647f016097eb1f3ac545bed1b1d257642ac76af,False,mkdocs.yml
+de2e2bc08328ef1292fa89a8fffc7e5e6d71f797,misc fix verbose printing in functionary model,36048d46af86fd659005616d4cdba0e7c764e93f,False,llama_chat_format.py
+c2d63a71481b0963cf1ba0c5be669b9d8e19f91e,fix: Typo in the Open Orca chat format #874 (#947),f03a38e62af2b93ab15e9944456212315b80a1b9,False,llama_chat_format.py
+1539146a5e141c30b6536a45790c07b4d7399e3c,docs: Fix README docs link,a928893d03402960152a06fbba3930db7b791ed4,False,README.md
+41428244f0be167c1aa5c2e1a4b3b982302150b8,docs: Fix README indentation,1539146a5e141c30b6536a45790c07b4d7399e3c,False,README.md
+b069d063466d09e94d71965f08abecc0a90ee32f,Fix #891 (#952),ad963a0961b04195d6e360ac041b4c558495e0da,False,llama.py
+e9bc4c4baf3f121a178dec215770ccd0ac86c28e,Fix docker build,c1e73e73a3a1f3dc2df76c840c662d3a9b388517,False,build-docker.yaml
+c1d92ce6806c7b5c31cd6354f639565572c10c8f,"fix minor typo (#958)
+
+* fix minor typo
+
+* Fix typo
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",e9bc4c4baf3f121a178dec215770ccd0ac86c28e,False,README.md
+6bbeea07ae49b16cf1cad7a6f2f5fec370c22d01,"README.md multimodal params fix (#967)
+
+multi modal params fix: add logits = True -> to make llava work",c1d92ce6806c7b5c31cd6354f639565572c10c8f,False,README.md
+ac35f68e4d718a56b2977e5483285c0881dcb116,"Fix UnsupportedOperation: fileno in suppress_stdout_stderr (#961)
+
+* bug fixing
+
+* llava from readme got this error: UnsupportedOperation: fileno   quick fix by checking hasattr
+
+* multi modal params fix: add logits = True -> to make llava work
+
+* multi modal params fix: add logits = True -> to make llava work
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",b938cccf05ff7b6ae58f7d79f5f7d17591950648,False,_utils.py
+5a8944672f24974fc6e80fecc2c22555e97dbb04,"Fix logits_to_logprobs for 2-D and 3-D logits (#1002)
+
+* Fix logits_to_logprobs for 2-D and 3-D logits
+
+* Set dtype to single
+
+* Test size",534b1ea9b59553531ee6096fdbd9799fe8366705,False,"llama.py, pyproject.toml, test_llama.py"
+f1c631dc533706ed3caffe19b3c944f1665e62a4,"Bug fixed with n_ctx=0 (#1015)
+
+If the n_ctx is set to 0 the code should use the maximum context length of the selected model, but it didn't work. There was a problem with the initialization of this parameter and a related problem with 'n_batch'.",5a8944672f24974fc6e80fecc2c22555e97dbb04,False,llama.py
+62944df1425016018b5a137ebd0af5495eaa4894,"Bugfix: Remove f16_kv, add offload_kqv field (#1019)
+
+F16_KV appears to have been removed here: https://github.com/ggerganov/llama.cpp/pull/4312/commits/af99c6fbfc815df7dad94d8c1f20d55927b2203a
+
+This addresses two issues:
+
+ - #995 which just requests to add the KV cache offloading param
+ - #1006 a NULL ptr exception when using the embeddings (introduced by
+   leaving f16_kv in the fields struct)",37da8e863abd3ac305d638827953a2d7ee3af43b,False,"llama.py, llama_cpp.py, app.py"
+2993936b10b068e28c415d08f20f92f1bfe9938d,Fix ctypes definitions of `llama_kv_cache_view_update` and `llama_kv_cache_view_free`. (#1028),5e863d8a3bf9384f5574166385d63b6896d929a6,False,llama_cpp.py
+d0aedfcff66ca243a5f817a940bfe33095422ebe,Fix type annotation,2993936b10b068e28c415d08f20f92f1bfe9938d,False,llama_cpp.py
+b703aad79e7404bd30a5041f95879fe083fd29a8,Fix type annotation,d0aedfcff66ca243a5f817a940bfe33095422ebe,False,llama_cpp.py
+7df6c32544c6cfe83f7f4aa87f2d98c4cc85a617,Fix type annotations,b703aad79e7404bd30a5041f95879fe083fd29a8,False,llama_cpp.py
+a05b4da80a67f6079e54cac4cd769cf877022639,fix: float32 is not JSON serializable when streaming logits.,abda04728475ba8fb7a5af359d29d10476b84bb5,False,llama.py
+2f03fb02316a2877f15bac951d7133fddf19ff19,"fix text_offset of multi-token characters (#1037)
+
+* fix text_offsets for bytes tokens
+
+* fix",33cc623346d8c24ac4283f5b79d7154b821f62a7,False,llama.py
+12b7f2f4e9c68efa5555bacfaa49e44eb08efe60,"[Feat] Multi model support (#931)
+
+* Update Llama class to handle chat_format & caching
+
+* Add settings.py
+
+* Add util.py & update __main__.py
+
+* multimodel
+
+* update settings.py
+
+* cleanup
+
+* delete util.py
+
+* Fix /v1/models endpoint
+
+* MultiLlama now iterable, app check-alive on ""/""
+
+* instant model init if file is given
+
+* backward compability
+
+* revert model param mandatory
+
+* fix error
+
+* handle individual model config json
+
+* refactor
+
+* revert chathandler/clip_model changes
+
+* handle chat_handler in MulitLlama()
+
+* split settings into server/llama
+
+* reduce global vars
+
+* Update LlamaProxy to handle config files
+
+* Add free method to LlamaProxy
+
+* update arg parsers & install server alias
+
+* refactor cache settings
+
+* change server executable name
+
+* better var name
+
+* whitespace
+
+* Revert ""whitespace""
+
+This reverts commit bc5cf51c64a95bfc9926e1bc58166059711a1cd8.
+
+* remove exe_name
+
+* Fix merge bugs
+
+* Fix type annotations
+
+* Fix type annotations
+
+* Fix uvicorn app factory
+
+* Fix settings
+
+* Refactor server
+
+* Remove formatting fix
+
+* Format
+
+* Use default model if not found in model settings
+
+* Fix
+
+* Cleanup
+
+* Fix
+
+* Fix
+
+* Remove unnused CommandLineSettings
+
+* Cleanup
+
+* Support default name for copilot-codex models
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",4a85442c35442c5a0bac5013270b65cb42cabc53,False,"__main__.py, app.py, cli.py, errors.py, model.py, settings.py, types.py"
+99ff17556284d684693821d169cd35059a82b6a9,Check if completion_tokens is none in error handler.,12b7f2f4e9c68efa5555bacfaa49e44eb08efe60,False,errors.py
+4b01a873efdef1c0f52dad87f11b9340ec8adc13,"server: Support none defaulting to infinity for completions (#111)
+
+* Support defaulting to infinity or -1 for chat completions
+
+* Check if completion_tokens is none in error handler.
+
+* fix: max_tokens in create completion should match openai spec
+
+* Fix __call__
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",12b7f2f4e9c68efa5555bacfaa49e44eb08efe60,False,"llama.py, errors.py, types.py"
+f4be84c12210f7075d07e6804b8713bab989b6ba,Fix typo,9b3a5939f3fdb2cdb5b919f12bf709a07e4113d0,False,README.md
+6d8bc090f9b17dd10b1359a8df09a9b25f8f9036,fix: inccorect bindings for kv override. Based on #1011,f4be84c12210f7075d07e6804b8713bab989b6ba,False,llama_cpp.py
+d9a1d90fd79b3712039a08e3887158517ed3cb44,Fix typo,37556bf9c4f83f51e76682316ff4ea3aed58a279,False,llama.py
+f6f157c06dac24296ec990e912f80c4f8dbe1591,Update bug report instructions for new build process.,92284f32cb9f02f41a665704ce69a8175f7cf182,False,bug_report.md
+f766b70c9a63801f6f27dc92b4ab822f92055bc9,"Fix: Correct typo in README.md (#1058)
+
+In Llama.create_chat_completion, the `tool_choice` property does not have an s on the end.",cf743ec5d32cc84e68295da8442ccf3a64e635f1,False,README.md
+c689ccc7286b6b77289a8587b6534ec948d55611,Fix Pydantic model parsing (#1087),5502ac8876047c231a86fdaa1ee5f3dae6a9b3a5,False,"llama_grammar.py, test_grammar.py"
+1eaace8ea394423df6185f2cc83e7cb98a4bc35b,"Fix low_level_api_chat_cpp example to match current API (#1086)
+
+* Fix low_level_api_chat_cpp to match current API
+
+* Fix low_level_api_chat_cpp to match current API
+
+* Using None instead of empty string to so that default prompt template can be used if no prompt provided
+
+---------
+
+Co-authored-by: Anil Pathak <anil@heyday.com>",c689ccc7286b6b77289a8587b6534ec948d55611,False,"common.py, low_level_api_chat_cpp.py"
+7eff42c2397e0d084544a39870cf07266c371970,"Avoid ""LookupError: unknown encoding: ascii"" when open() called in a destructor (#1012)
+
+The existing code often causes ""LookupError: unknown encoding: ascii"" when open() called in a destructor. Saving open in self.open is not enough to avoid this. Instead, we can avoid reopening /dev/null every time by doing it once when the module is loaded.",1eaace8ea394423df6185f2cc83e7cb98a4bc35b,False,_utils.py
+76aafa61497ce4c9eda22c9892ae93ccb8f7d814,"Implement GGUF metadata KV overrides (#1011)
+
+* Implement GGUF metadata overrides
+
+* whitespace fix
+
+* Fix kv overrides.
+
+* Fix pointer and pickle
+
+* Match llama.cpp kv_overrides cli argument
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",7eff42c2397e0d084544a39870cf07266c371970,False,"llama.py, model.py, settings.py"
+cfb7da98ed64feb882065222b17ca261356a7f59,"Support Accept text/event-stream in chat and completion endpoints, resolves #1083 (#1088)
+
+Co-authored-by: Anil Pathak <anil@heyday.com>
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",e39778f8ebaa9f68df992de38c13487d239e14a4,False,app.py
+9c36688b33d32f77c501f4815047e4fc5581cf83,fix(cli): allow passing n_ctx=0 to openAI API server args to use model n_ctx_train field per #1015 (#1093),cfb7da98ed64feb882065222b17ca261356a7f59,False,settings.py
+6bfe98bd801262b68c7cb4761e67a626d91534c0,"Integration of Jinja2 Templating (#875)
+
+* feat: Add support for jinja templating
+
+Signed-off-by: teleprint-me <77757836+teleprint-me@users.noreply.github.com>
+
+* fix: Refactor chat formatter and update interface for jinja templates
+
+- Simplify the `llama2_template` in `llama_jinja_format.py` by removing unnecessary line breaks for readability without affecting functionality.
+- Update `ChatFormatterInterface` constructor to accept a more generic `Optional[object]` type for the template parameter, enhancing flexibility.
+- Introduce a `template` property to `ChatFormatterInterface` for standardized access to the template string.
+- Replace `MetaSingleton` metaclass with `Singleton` for the `ChatFormatterFactory` to streamline the singleton implementation.
+
+These changes enhance code readability, maintain usability, and ensure consistency in the chat formatter's design pattern usage.
+
+* Add outline for Jinja2 templating integration documentation
+
+Signed-off-by: teleprint-me <77757836+teleprint-me@users.noreply.github.com>
+
+* Add jinja2 as a dependency with version range for Hugging Face transformers compatibility
+
+Signed-off-by: teleprint-me <77757836+teleprint-me@users.noreply.github.com>
+
+* Update jinja2 version constraint for mkdocs-material compatibility
+
+Signed-off-by: teleprint-me <77757836+teleprint-me@users.noreply.github.com>
+
+* Fix attribute name in AutoChatFormatter
+
+- Changed attribute name from `self._renderer` to `self._environment`
+
+---------
+
+Signed-off-by: teleprint-me <77757836+teleprint-me@users.noreply.github.com>",52adc231153624d7a1c949c97c5a0c5b3e4eabf7,False,"templates.md, llama_jinja_format.py, pyproject.toml, test_llama_chat_format.py"
+141293a75b564a8699e0acba1da24d9aa1cf0ab1,Fix python3.8 support,656f3d896845d428f994dd205b28d8f524cbff67,False,cli.py
+3babe3512cb95743108f2b595210c38ed6f1b904,Fix mirostat sampling,141293a75b564a8699e0acba1da24d9aa1cf0ab1,False,llama.py
+24f39454e91cf5dddbc4b6041aead4accc7c7a2d,fix: pass chat handler not chat formatter for huggingface autotokenizer and tokenizer_config formats.,7f3209b1eb4ad3260ba063801fab80a8c25a2f4c,False,model.py
+88fbccaaa3416f38552d80d84c71fdb40c7c477a,docs: Add macosx wrong arch fix to README,24f39454e91cf5dddbc4b6041aead4accc7c7a2d,False,README.md
+d3f5528ca8bcb9d69d4f27e21631e911f1fb9bfe,fix: from_json_schema oneof/anyof bug. Closes #1097,8eefdbca03d005095f6645d4e5b42b982af9daf0,False,"llama_grammar.py, test_grammar.py"
+5b982d0f8c6f35242c8862ffdce00e17cea0b44f,fix: use both eos and bos tokens as stop sequences for hf-tokenizer-config chat format.,2ce0b8aa2c2f81d999bbb2a7246a9f221f9d52d0,False,llama_chat_format.py
+fe5d6ea6484a06021a2531c6f66c9873c1ee753d,"fix: GGUF metadata KV overrides, re #1011 (#1116)
+
+* kv overrides another attempt
+
+* add sentinel element, simplify array population
+
+* ensure sentinel element is zeroed",7e63928bc9eb87170cbf3d856a318e0794f2505f,False,llama.py
+4d6b2f7b91a8dfd4b4e283ea73492772b3471afe,fix: format,fe5d6ea6484a06021a2531c6f66c9873c1ee753d,False,llama.py
+9677a1f2c895979c8a8fc2b68002fca4bac8c5fb,fix: Check order,4d6b2f7b91a8dfd4b4e283ea73492772b3471afe,False,llama.py
+c970d41a85381fd55235136f123422df0bf0c7e7,fix: llama_log_set should be able to accept null pointer,9677a1f2c895979c8a8fc2b68002fca4bac8c5fb,False,llama_cpp.py
+8c592100623ec08583c34190a15d4c1d07945b25,docs: Fix typo,399fa1e03b3b966105669cb2b698ef7e440051f9,False,README.md
+ce38dbdf0730aa2fb3a659e0a5bda2e8ad07da17,"Add mistral instruct chat format as ""mistral-instruct"" (#799)
+
+* Added mistral instruct chat format as ""mistral""
+
+* Fix stop sequence (merge issue)
+
+* Update chat format name to `mistral-instruct`
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",52c4a84faf07d92565e0c4f77ba884a48fc24b52,False,llama_chat_format.py
+059f6b3ac8bcc95389d487fecbab0fbe38eb798e,docs: fix typos,843e77e3e2310b1cfdc6b41982aec9007312e142,False,README.md
+da003d87681f02475eedb6937443e5f07db889b0,"Automatically set chat format from gguf (#1110)
+
+* Use jinja formatter to load chat format from gguf
+
+* Fix off-by-one error in metadata loader
+
+* Implement chat format auto-detection",059f6b3ac8bcc95389d487fecbab0fbe38eb798e,False,"_internals.py, llama.py, llama_chat_format.py, settings.py"
+078cca0361bf5a94d2cf52ed04980d20e32d6f95,fix: Pass raise_exception and add_generation_prompt to jinja2 chat template,411494706a29ee4cf3b2a9da26b970794eb18fba,False,llama_chat_format.py
+2b37d8e438ff6285b586ca92cc165f52d1f5afdc,fix: Run server command. Closes #1143,078cca0361bf5a94d2cf52ed04980d20e32d6f95,False,fastapi_server.py
+fb762a60411f53278454b4e9888c5bd9712d3779,"Add speculative decoding (#1120)
+
+* Add draft model param to llama class, implement basic prompt lookup decoding draft model
+
+* Use samplingcontext for sampling
+
+* Use 1d array
+
+* Use draft model for sampling
+
+* Fix dumb mistake
+
+* Allow for later extensions to the LlamaDraftModel api
+
+* Cleanup
+
+* Adaptive candidate prediction
+
+* Update implementation to match hf transformers
+
+* Tuning
+
+* Fix bug where last token was not used for ngram prediction
+
+* Remove heuristic for num_pred_tokens (no benefit)
+
+* fix: n_candidates bug.
+
+* Add draft_model_num_pred_tokens server setting
+
+* Cleanup
+
+* Update README",71e3e4c435826677ff671f1d82748fe1dd4d64e1,False,"README.md, llama.py, llama_speculative.py, model.py, settings.py, test_llama_speculative.py"
+bebfba0f08b3198cee2f1652393f032af4bf2016,"Fix: fileno error google colab (#729) (#1156)
+
+Instead of using a devnull just made a dummy class with a 'write()' method that does nothing.",8a5911bd5d3eaab67217cad6a6dce7a041f6137b,False,_utils.py
+7467f129e5cfb61115184402af6645fd9cb4401b,"Revert ""Fix: fileno error google colab (#729) (#1156)"" (#1157)
+
+This reverts commit bebfba0f08b3198cee2f1652393f032af4bf2016.",bebfba0f08b3198cee2f1652393f032af4bf2016,False,_utils.py
+59760c85eddc72dfcc1839f43760ef72c23d6874,fix: Use llama_log_callback to avoid suppress_stdout_stderr,3553b146701b88f12d96575f55a8e6ef67b9c1a6,False,"_internals.py, _logger.py, llama.py"
+901827013b732d74f1f67033062d13a6204a62bd,"feat: Integrate functionary v1.4 and v2 models + add custom tokenizer support to Llama class (#1078)
+
+* convert functionary-v1 chat handler to use hf autotokenizer
+
+* add hf_tokenizer + inteegrate functionary-v1.4 prompt template
+
+* integrate functionary v2 prompt template
+
+* update readme
+
+* set up parallel function calling wip
+
+* set up parallel function calling
+
+* Update README.md
+
+* Update README.md
+
+* refactor tokenizers
+
+* include old functionary handler for backward compatibility
+
+* add hf_tokenizer_path in server ModelSettings
+
+* convert functionary-v1 chat handler to use hf autotokenizer
+
+* add hf_tokenizer + inteegrate functionary-v1.4 prompt template
+
+* integrate functionary v2 prompt template
+
+* update readme
+
+* set up parallel function calling wip
+
+* resolve merge conflict
+
+* Update README.md
+
+* Update README.md
+
+* refactor tokenizers
+
+* include old functionary handler for backward compatibility
+
+* add hf_tokenizer_path in server ModelSettings
+
+* Cleanup PR, fix breaking changes
+
+* Use hf_pretrained_model_name_or_path for tokenizer
+
+* fix hf tokenizer in streaming
+
+* update README
+
+* refactor offset mapping
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",34f31040f610925552a66b3a033e31320b6f6ad8,False,"README.md, llama.py, llama_chat_format.py, model.py"
+85d3374b4d5892e51e27b9973f9ce3623e076e2a,fix: broken import,b5fca911b57a23565c55c31802fb9603a0c6497c,False,model.py
+e16f06e6eb555947f4404c20732921c8ea76c4f7,fix: revert _create_completions.,dfc1b173414b550f8f5be1b94430af16b53a63cb,False,llama.py
+918ff27e501f621ab7d511a9c71c0783d870082c,docs: Set the correct command for compiling with syscl support (#1172),19b55ad3e55cc707938b191ab7779f5fd69cd0c6,False,README.md
+a05d90446fea83426fe8dc0d6c78afe6c3dd0894,"fix: Circular dependancy preventing early Llama object free  (#1176)
+
+commit 901827013b732d74f1f67033062d13a6204a62bd introduced a cyclic dependency
+within Llama objects. That change causes old models to linger in memory longer
+than necessary, thereby creating memory bloat in most applications attempting
+to switch between models at runtime. This patch simply removes the problematic
+line, allowing models to deallocate without relying on GC. One might also
+consider combining `weakref.ref` with a `@property` if the `llama` attribute is
+absolutely necessary to expose in the tokenizer class.",918ff27e501f621ab7d511a9c71c0783d870082c,False,llama_tokenizer.py
+153a0049d90329dec2fc44628fdc6fc8c5f31ae4,"feat: Generic chatml Function Calling (#957)
+
+* Add demo notebook
+
+* Add initial chat handler
+
+* Update OpenAI types
+
+* Add generic chatml function calling (wip)
+
+* Update chatml generic function calling.
+
+* Progress on auto-tool calls
+
+* fix streaming functions
+
+* Remove print statements
+
+* fix: Suppress output from llama.cpp init and grammar creation
+
+* Add OpenAI v1 python api compatible chat completion function
+
+* Support non-streaming multi-tool calls
+
+* Format
+
+* Include function_call in response.",69413ce08e7119b0b10ddb1a52eb8eaa2a865f7f,False,"OpenHermesFunctionCalling.ipynb, llama.py, llama_chat_format.py, llama_types.py"
+cb791716b42eb897acf66b8b78c4a67b6e026a74,fix: Always set logits_all = True when using speculative decoding,153a0049d90329dec2fc44628fdc6fc8c5f31ae4,False,llama.py
+4348a6cdf057f5746db213867f93ed1359091fa3,docs: Fix typo,d605875772a381d863b3960d14e8eeb52908b561,False,README.md
+d1822fed6b706f38bd1ff0de4dec5baaa3cf84fa,"fix: Don't change order of json schema object properties unless prop_order is passed, Closes #1180",5efc45bdfde9c37db27dabecc2955ab9863506c9,False,llama_grammar.py
+4b0e3320bd8c2c209e29978d0b21e2e471cc9ee3,fix: minor formatting bugs for chatml-function-calling,6fe8b427e1608782ad29b313130ba2fa3e4220b8,False,llama_chat_format.py
+68fb71b6a26a1e57331868f959b47ab4b87851e1,fix: missing generation_prompt in chatml-function-calling,4b0e3320bd8c2c209e29978d0b21e2e471cc9ee3,False,llama_chat_format.py
+d6be5333e1e28dd07cfec5babd6332c7d1f50788,"fix: sample idx off-by-one error for logit_processors (#1179)
+
+* fix sample_idx off-by-one error
+
+* self._scores is indexed differently, only modify the index within self._input_ids
+
+---------
+
+Co-authored-by: Andrew Lapp <andrew@rew.la>
+Co-authored-by: Andrei <abetlen@gmail.com>",f7cdf78788da3ef33e3d3a482998d756ee47e8e3,False,llama.py
+345215a76cf57b769474ea5dc1aefc5ccfb06d5c,fix: more chatml-function-calling fixes,b1637c2319936df0ecf1b3eb18ca971b346a147e,False,llama_chat_format.py
+7dbbfdecadebe7750be650d9409959640ff9a460,fix: submodule kompute is not included in sdist. Closes #1165,345215a76cf57b769474ea5dc1aefc5ccfb06d5c,False,"build-and-release.yaml, build-docker.yaml, publish-to-test.yaml, publish.yaml, test.yaml"
+07a783779a62a4aac0b11161c7e0eb983ff215f8,fix: Update openbuddy prompt format. Closes #1155,7a79e5ac493a3e25a38861828d3e0be3b3c71771,False,llama_chat_format.py
+6943bab6d817bf71927642ab29e25b94a01fd22c,fix: destructor exception where internal classes are missing some uninitialized attributes,07a783779a62a4aac0b11161c7e0eb983ff215f8,False,_internals.py
+36b843228f04bd09b642d1500bdf2910f6196c8f,misc: fix makefile build commands,7b9960d1cbeeca2df6cc3ada6614bc12b2b309fc,False,Makefile
+d7a67917ba5b601e146377c6d877893dc49bba83,"feat: Support batch embeddings (#1186)
+
+* handle batched embeddings
+
+* fix normalization issue
+
+* fix type hints, ensure no breaking changes to embed
+
+* Clear kv cache / reset internal state after embedding complete
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",36b843228f04bd09b642d1500bdf2910f6196c8f,False,"_internals.py, llama.py"
+7bb91f025f4b676a741fbf5ddfe9feab40209924,"fix: Incorporate embedding pooling layer fixes (#1194)
+
+* remove division by token count
+
+* truncate to n_batch, not n_ctx",ae71ad1a147b10c2c3ba99eb086521cddcc4fad4,False,llama.py
+ea1f88dd293c0c961f98297f8d9aba7e8cf48ce3,"fix: Use '\n' seperator for EventSourceResponse (#1188)
+
+this fixes compatibility with some OpenAI clients, including BetterChatGPT (https://github.com/ztjhz/BetterChatGPT/issues/537).
+
+Co-authored-by: Andrei <abetlen@gmail.com>",a5cfeb7763e7c2c5833fde1095ed2e64466cb6d8,False,app.py
+0ce66bc080fe537590b05b24bf442480bf2dd045,fix: create_embedding broken response for input type str,ea1f88dd293c0c961f98297f8d9aba7e8cf48ce3,False,llama.py
+53f6f5f41507b230e52e01210196e9d80edca733,fix: self.numa missing,fdce078cb915cecba7df58eeb494ee8493c87672,False,llama.py
+f57b01ac9bb0ec076b253f5155a19b0a2dbb2f69,ci: add debug build to dev makefile,04fe33b99991e9f28a726a13a021455b5dfd6ca9,False,Makefile
+dd22010e85265ae840c76ec835d67a29ed852722,fix: Raise exceptions when llama model or context fails to load,3632241e986fe466bd67d66e10f60a5433c85c69,False,_internals.py
+e6d6260a91b7831733f7d1f73c7af46a3e8185ed,fix: Update from_pretrained defaults to match hf_hub_download,dd22010e85265ae840c76ec835d67a29ed852722,False,llama.py
+d80c5cf29dcf355286ce15baa2dde44f4d72b439,docs: fix indentation for mkdocs-material,aefcb8f71abe3ff611bcd4c877ccb8d69edeec56,False,README.md
+e10af30cf1daec7f0717cc87b1cc09fa3cfd9f12,fix: TypeAlias import error,3561ebf536d873b68862d17d24aa21f69b3c4eff,False,llama_cpp.py
+eb56ce2e2ab2007616905c64d93aa456b8149065,docs: fix low-level api example,0f8cad6cb7c43c6dca7198bcab741d53c623af86,False,README.md
+410e02da515bd494fe53979c5578be9de9653753,docs: Fix typo,eb56ce2e2ab2007616905c64d93aa456b8149065,False,README.md
+a0ce429dc09476b7575a92e00c5f8af87f80d109,"misc: use decorator to bind low level api functions, fixes docs",410e02da515bd494fe53979c5578be9de9653753,False,llama_cpp.py
+251a8a2cadb4c0df4671062144d168a7874086a2,"feat: Add Google's Gemma formatting via `chat_format=""gemma""` (#1210)
+
+* Add Google's Gemma formatting via `chat_format=""gemma""`
+
+* Replace `raise ValueError` with `logger.debug`
+
+Co-authored-by: Andrei <abetlen@gmail.com>
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",eebb102df76299751c722a54eb6f4964de4e6650,False,llama_chat_format.py
+52d9d70076e28cc93a8a6a63bbf8285bc7ed8cb6,"docs: Update README.md to fix pip install llama cpp server (#1187)
+
+Without the single quotes, when running the command, an error is printed saying no matching packages found on pypi. Adding the quotes fixes it
+
+```bash
+$ pip install llama-cpp-python[server]
+zsh: no matches found: llama-cpp-python[server]
+```
+
+Co-authored-by: Andrei <abetlen@gmail.com>",251a8a2cadb4c0df4671062144d168a7874086a2,False,README.md
+db776a885cd4c20811f22f8bd1a27ecc71dba927,fix: module 'llama_cpp.llama_cpp' has no attribute 'c_uint8',427d816ebf01c9b2212852e77ce8b9498f176fb1,False,llama.py
+47bad30dd716443652275099fa3851811168ff4a,fix: LlamaHFTokenizer now receives pre_tokens,ded5d627a5bf1a7e130135b1624d092ad3997edc,False,"llama.py, llama_tokenizer.py"
+b681674bf29471fb8447f122356203a07fc543b1,docs: Fix functionary repo_id,f94faab686486ded36a0213dcb9353d0b587b60b,False,README.md
+19234aa0dbd0c3c87656e65dd2b064665371925b,fix: Restore type hints for low-level api,2292af5796fb0ce2092289246eabe246abd09c0f,False,llama_cpp.py
+dcf38f61411fbf51860978d5b02c4cb9d573dcf0,fix: remove prematurely commited change,cbbcd888afd016762ae1adfdcbeda3d083f360f9,False,settings.py
+8383a9e5620f5df5a88f62da16813eac200dd706,fix: llava this function takes at least 4 arguments (0 given),34111788feb56172021f5804d96021b0a8432e65,False,llama_chat_format.py
+78e536dcfe28bde33fb2db414e836369448a2e78,fix: typo,44558cbd7ae9267559b3c4cf2224ac8ffdb60b78,False,llama_chat_format.py
+dbaba3059d3d854035a675d371559a1c2538820f,fix: positional arguments only for low-level api,78e536dcfe28bde33fb2db414e836369448a2e78,False,llama_chat_format.py
+c36ab15e68b9686c6031552b4944f6d4cb09aebe,"fix: eos/bos_token set correctly for Jinja2ChatFormatter and automatic chat formatter (#1230)
+
+The token strings were not correctly retrieved (empty).",fea33c9b94b0ee3b1f8787e28226d8829c2cff36,False,llama.py
+8c71725d5345b2ba325e6d28209875057c5873e6,fix: Remove deprecated cfg sampling functions,727d60c28a76312c3cbed412f290af8cad2f92ec,False,"_internals.py, llama_cpp.py"
+cf1fdd8a9a9f461c095b45c2797fb9f19576ae9c,docs: fix typo in README.md embeddings example. (#1232),8c71725d5345b2ba325e6d28209875057c5873e6,False,README.md
+663659f7301963e0a3e98662e14668a6632c6295,"docs: fix small typo in README: 'model know how' -> 'model knows how' (#1244)
+
+Co-authored-by: Andrei <abetlen@gmail.com>",0e70984fb69d621c191913bf870b7d9201bcc3d5,False,README.md
+1f3156d4f2d8c5439dbb2ad72b8c1de84703eb09,fix: Check for existence of clip model path (#1264),2811014bae356401856a9c0796f42e719f2e8c3c,False,llama_chat_format.py
+c139f8b5d50f6f416a24c0ba65983a3fb84bf2f3,"feat: Add endpoints for tokenize, detokenize and count tokens (#1136)
+
+* Add endpoint to count tokens
+
+* Add tokenize and detokenize endpoints
+
+* Change response key to tokens for tokenize endpoint
+
+* Fix dependency bug
+
+* Cleanup
+
+* Remove example added by mistake
+
+* Move tokenize, detokenize, and count to Extras namespace. Tag existing endpoints
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",1f3156d4f2d8c5439dbb2ad72b8c1de84703eb09,False,"app.py, types.py"
+d02a9cf16ff88ad011e2eb1ce29f4d9400f13cd1,Fixed json strings grammar by blacklisting character control set. Closes #1259,1f3156d4f2d8c5439dbb2ad72b8c1de84703eb09,False,llama_grammar.py
+d318cc8b83981833fbab2314d97af21104e52d99,"fix: Set default pooling_type to mean, check for null pointer.",dd0ee56217c60a20a192dc7f1523dba9a006bbc9,False,"llama.py, llama_cpp.py"
+4084aabe867b8ec2aba1b22659e59c9318b0d1f3,fix: set default pooling type to unspecified,d318cc8b83981833fbab2314d97af21104e52d99,False,llama.py
+20e6815252d0efd9f015f7adbf108faaf36e3f3c,fix: json mode,1a9b8af2dd39ed1c9050df0df2714e61d2740ee2,False,llama_chat_format.py
+8a60c7bc8cae7aa9770eeac0f482d39350763a6f,"fix: Fix and optimize functionary chat handler (#1282)
+
+* fix functionary chat logic
+
+* further fixes
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",8d298b47507c9d82945f0add20d1ddb3e8ea0aa4,False,llama_chat_format.py
+60d8498f212ca1eb4303d95610022a055718bbb8,"feat: Add tools/functions variables to Jinja2ChatFormatter, add function response formatting for all simple chat formats  (#1273)
+
+* Add tools/functions variables to Jinja2ChatFormatter
+
+Also fixed missing tools/tool_choices parameters in chat_formatter_to_chat_completion_handler().
+
+* Set grammar when doing explicit function calling
+
+* Add function / tool response for all chat formats
+
+---------
+
+Co-authored-by: Sigbjørn Skjæret <sigbjorn.skjaeret@scala.com>",18d7ce918f45bc2bcf80102239142c49ebe29925,False,llama_chat_format.py
+740f3f38125d1cc1bbe80f25944a292d0e966868,fix: set LLAMA_METAL_EMBED_LIBRARY=on on MacOS arm64 (#1289),f7decc956207f181710a43e2795f478ad2a5fc5e,False,CMakeLists.txt
+c1325dcdfba7cb331b4c09d110001658b94ebb9f,fix: tool_call missing first token.,e325a831f015fdc807b436bc3c48e52cce658a18,False,llama_chat_format.py
+d11ccc30361a947177e46d31c632988661f5af02,fix(server): minor type fixes,c1325dcdfba7cb331b4c09d110001658b94ebb9f,False,"app.py, types.py"
+aa9f1ae011fbc22893750209af500fee3167f21c,"feat: Add logprobs support to chat completions (#1311)
+
+* Add logprobs return in ChatCompletionResponse
+
+* Fix duplicate field
+
+* Set default to false
+
+* Simplify check
+
+* Add server example
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",1e60dba082464b8828dca0a6d05a2fe46fcc4f7c,False,"llama.py, llama_chat_format.py, llama_types.py, app.py, types.py"
+f165048a69b2ad5b70d4fd2ec4adebfb411b5b47,"feat: add support for KV cache quantization options (#1307)
+
+* add KV cache quantization options
+
+https://github.com/abetlen/llama-cpp-python/discussions/1220
+https://github.com/abetlen/llama-cpp-python/issues/1305
+
+* Add ggml_type
+
+* Use ggml_type instead of string for quantization
+
+* Add server support
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",aa9f1ae011fbc22893750209af500fee3167f21c,False,"llama.py, llama_cpp.py, model.py, settings.py"
+a0f373e31009d678312ea8d9a3c70bac96232490,fix: Changed local API doc references to hosted (#1317),f165048a69b2ad5b70d4fd2ec4adebfb411b5b47,False,README.md
+62aad610e155fdb74064316ee7e83a1251bc8fc0,"fix: last tokens passing to sample_repetition_penalties function (#1295)
+
+Co-authored-by: ymikhaylov <ymikhaylov@x5.ru>
+Co-authored-by: Andrei <abetlen@gmail.com>",45bf5ae5829aab6d38f5920b620f653fb9261f16,False,_internals.py
+8649d7671bd1a7c0d9cc6a5ad91c6ca286512ab3,fix: segfault when logits_all=False. Closes #1319,f96de6d92087243f6430449c7a082f8a9071185a,False,llama.py
+612e78d32297002b52b264f29ae32bcd85ad54c6,fix(ci): use correct script name,34081ddc5bbe2fe667ab201abcdbda64c5caa49c,False,releases-to-pep-503.sh
+7265a5dc0eb230a646ad868bad7ed5160d815328,fix(docs): incorrect tool_choice example (#1330),909ef66951fb9f3f5c724841b0c98a598a2e0802,False,README.md
+49bc66bfa255f0c6d421cf142ecdbfb967546a51,"fix: missing logprobs in response, incorrect response type for functionary, minor type issues. Closes #1328 #1314",9111b6e03aba199e00cc7f3c7b6df2a19420665c,False,llama_chat_format.py
+1ae3abbcc3af7f4a25a3ffc40b246f18039565e8,"fix: missing logprobs in response, incorrect response type for functionary, minor type issues. Closes #1328 Closes #1314",9111b6e03aba199e00cc7f3c7b6df2a19420665c,False,llama_chat_format.py
+b3bfea6dbfb6ed9ce18f9a2723e0a9e4bd1da7ad,fix: Always embed metal library. Closes #1332,f4092e6b46711c92723258fac6326074ad51daa7,False,CMakeLists.txt
+bb65b4d76411112c6fb0bf759efd746f99ef3c6b,fix: pass correct type to chat handlers for chat completion logprobs,060bfa64d529ade2af9b1f4e207a3937bbc4138f,False,"llama.py, llama_chat_format.py"
+b73c73c0c67f559fd9c7d620ad3d4e24d5c4bc4c,"feat: add `disable_ping_events` flag (#1257)
+
+for backward compatibility, this is false by default
+
+it can be set to true to disable EventSource pings
+which are not supported by some OpenAI clients.
+
+fixes https://github.com/abetlen/llama-cpp-python/issues/1256",4924455decd79273c8c695a8ff796306ac0df30d,False,"app.py, settings.py"
+4f4266495549f691194abb357b792898fd12695e,"feat: update grammar schema converter to match llama.cpp (#1353)
+
+* feat: improve function calling
+
+* feat:grammar
+
+* fix
+
+* fix
+
+* fix",fa4bb0cf81594d3c5bfd0cdf883fc88f820cbc54,False,"llama_chat_format.py, llama_grammar.py"
+cc81afebf04d26ca1ac3cf72f23f18da6ab58588,"feat: Add stopping_criteria to ChatFormatter, allow stopping on arbitrary token ids, fixes llama3 instruct",d17c1887a364201d292e2959c45a7f144ff240b2,False,"llama.py, llama_chat_format.py"
+507c1da0663e80d01a5a608355f523c0a791971d,"fix: Update scikit-build-core build dependency avoid bug in 0.9.1 (#1370)
+
+cmake [options] <path-to-source>
+  cmake [options] <path-to-existing-build>
+  cmake [options] -S <path-to-source> -B <path-to-build>
+
+Specify a source directory to (re-)generate a build system for it in the
+current working directory.  Specify an existing build directory to
+re-generate its build system.
+
+Run 'cmake --help' for more information. issue",8559e8ce88b7c7343004eeccb7333b806034b01c,False,pyproject.toml
+de37420fcf52f759768cec51ddbd5cc768cd9ef3,fix(ci): Fix python macos test runners issue,2a9979fce16ea647918473b85b6f03effb7e1e4c,False,test.yaml
+266abfc1a36a4b33c0da3f3689676827df3e6a88,fix(ci): Fix metal tests as well,de37420fcf52f759768cec51ddbd5cc768cd9ef3,False,test.yaml
+fcfea66857c73c9b95326835debb80dbc0b76f17,fix: pydantic deprecation warning,7f52335c50be425d7dce6302ae38ecff87b0ee74,False,settings.py
+173ebc78782b2eaed40b3b29989502cb6ecdea44,fix: Remove duplicate pooling_type definition and add misisng n_vocab definition in bindings,f6ed21f9a26874625b020996fed1f107c1990f50,False,llama_cpp.py
+e6bbfb863c38e7575e4fe87a823ac6ce2e15c27c,"examples: fix quantize example (#1387)
+
+@iyubondyrev thank you!",c58b56123d8659195609098e14eacd13b7374742,False,quantize.py
+f178636e1b2a30b12498aa656011779796b9ba11,"fix: Functionary bug fixes (#1385)
+
+* fix completion tokens tracking, prompt forming
+
+* fix 'function_call' and 'tool_calls' depending on 'functions' and 'tools', incompatibility with python 3.8
+
+* Updated README
+
+* fix for openai server compatibility
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",e6bbfb863c38e7575e4fe87a823ac6ce2e15c27c,False,"README.md, llama_chat_format.py"
+0c3bc4b92813381f3ffddcc9b579e221ee48667b,fix(ci): Update generate wheel index script to include cu12.3 and cu12.4 Closes #1406,2355ce2227476ea69f1d6142dedd2f4b7f27a86b,False,generate-index-from-release.yaml
+03c654a3d9889bcf8a0402c3b7478ad85fbaf111,"ci(fix): Workflow actions updates and fix arm64 wheels not included in release (#1392)
+
+* Update test.yaml
+
+Bump  actions/checkout@v3 to v4
+Bump action/setup-python@v4 to v5
+
+* Update test-pypi.yaml
+
+Bum actions/setup-python@v4 to v5
+
+* Update build-and-release.yaml
+
+Bump softprops/action-gh-release@v1 to v2
+Bump actions/checkout@v3 to v4
+Bump actions/setup-python@v3 to v5
+
+* Update publish.yaml
+
+Bump actions/checkout@v3 to v4
+Bump actions/sertup-python@v4 to v5
+
+* Update publish-to-test.yaml
+
+Bump actions/checkout@v3 to v4
+Bump actions/setup-python @v4 to v5
+
+* Update test-pypi.yaml
+
+Add Python 3.12
+
+* Update build-and-release.yaml
+
+* Update build-docker.yaml
+
+Bump docker/setup-qemu-action@v2 to v3
+Bump docker/setup-buildx-action@v2 to v3
+
+* Update build-and-release.yaml
+
+* Update build-and-release.yaml",0c3bc4b92813381f3ffddcc9b579e221ee48667b,False,"build-and-release.yaml, build-docker.yaml, publish-to-test.yaml, publish.yaml, test-pypi.yaml, test.yaml"
+fe2da0953895000e20655d2c991308f702508494,"feat: Generic Chat Formats, Tool Calling, and Huggingface Pull Support for Multimodal Models (Obsidian, LLaVA1.6, Moondream) (#1147)
+
+* Test dummy image tags in chat templates
+
+* Format and improve  types for llava_cpp.py
+
+* Add from_pretrained support to llava chat format.
+
+* Refactor llava chat format to use a jinja2
+
+* Revert chat format test
+
+* Add moondream support (wip)
+
+* Update moondream chat format
+
+* Update moondream chat format
+
+* Update moondream prompt
+
+* Add function calling support
+
+* Cache last image embed
+
+* Add Llava1.6 support
+
+* Add nanollava support
+
+* Add obisidian support
+
+* Remove unnecessary import
+
+* Re-order multimodal chat formats
+
+* Logits all no longer required for multi-modal models
+
+* Update README.md
+
+* Update docs
+
+* Update README
+
+* Fix typo
+
+* Update README
+
+* Fix typo",97fb860eba42e1018abc9b603f8e4602e84dd153,False,"README.md, server.md, llama_chat_format.py, llava_cpp.py, model.py"
+d03f15bb73a1d520970357b702a9e7d4cc2a7a62,fix(ci): Fix bug in use of upload-artifact failing to merge multiple artifacts into a single release.,26c7876ba0b31bd0e9f7bfc8f341b8b5b3d81fa7,False,build-and-release.yaml
+3489ef09d3775f4a87fb7114f619e8ba9cb6b656,fix: Ensure image renders before text in chat formats regardless of message content order.,d03f15bb73a1d520970357b702a9e7d4cc2a7a62,False,llama_chat_format.py
+6332527a698f5aa2f524773f42a0510ba5f650a0,"fix(ci): Fix build-and-release.yaml (#1413)
+
+* Update build-and-release.yaml
+
+* Update build-and-release.yaml",c8cd8c17c6f178285579ce1f06347edb7324088c,False,build-and-release.yaml
+29b6e9a5c832b7d148044b45fb3cd6f3f923d96b,fix: wrong parameter for flash attention in pickle __getstate__,22d77eefd2edaf0148f53374d0cac74d0e25d06e,False,llama.py
+3226b3c5ef93998f5c412fb926ff136b50816bd7,"fix: UTF-8 handling with grammars (#1415)
+
+Use Python's built-in UTF-8 handling to get code points",945c62c567a862e1c631a86bf88b86ebacefd40d,False,llama_grammar.py
+f116175a5a7c84569c88cad231855c1e6e59ff6e,"fix: Suppress all logs when verbose=False, use hardcoded fileno's to work in colab notebooks. Closes #796 Closes #729",945c62c567a862e1c631a86bf88b86ebacefd40d,False,"_internals.py, _utils.py"
+4f01c452b6c738dc56eacac3758119b12c57ea94,fix: Change default verbose value of verbose in image chat format handlers to True to match Llama,946156fb6c09389cc184cb5209f96aac54c08b85,False,llama_chat_format.py
+2138561fab5e60672c63b6c446b62a8bc26e17c4,fix(server): Propagate `flash_attn` to model load. (#1424),21171223967896b9e941007841ebd1513b3cc4b9,False,model.py
+9f7a85571ae80d3b6ddbd3e1bae407b9f1e3448a,fix: Use memmove to copy str_value kv_override. Closes #1417,0a454bebe67d12a446981eb16028c168ca5faa81,False,llama.py
+1f56c648c3a4aed2b4fe3edb4dc745fae3e7d8ae,"feat: Implement streaming for Functionary v2 + Bug fixes (#1419)
+
+* set up streaming for v2
+
+* assert v2 streaming, fix tool_call vs function_call
+
+* fix streaming with tool_choice/function_call
+
+* make functions return 1 function call only when 'auto'
+
+* fix
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",f9b7221c8ff42c6220a2b60a3fc37eab6010a048,False,llama_chat_format.py
+e0d7674e62bdc5b906d2461238993ea3a022f61f,"fix: detokenization case where first token does not start with a leading space (#1375)
+
+* Fix tokenization edge case where llama output does not start with a space
+
+See this notebook:
+https://colab.research.google.com/drive/1Ooz11nFPk19zyJdMDx42CeesU8aWZMdI#scrollTo=oKpHw5PZ30uC
+
+* Update _internals.py
+
+Fixing to compare to b' ' instead of (str)' '
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",1f56c648c3a4aed2b4fe3edb4dc745fae3e7d8ae,False,_internals.py
+a50d24e3a7ce92d5a5256738afd3a4450d1d85e7,fix: chat_format log where auto-detected format prints `None` (#1434),0318702cdc860999ee70f277425edbbfe0e60419,False,llama.py
+903b28adf5846b7a76999993c218adef4946c0fe,fix: adding missing args in create_completion for functionary chat handler (#1430),07966b9ba7afa8a7c0a04a54fc07b8984b131385,False,llama_chat_format.py
+4a7122d22f7a49bc0d055c1dbb892d489812ba10,"feat: fill-in-middle support (#1386)
+
+* Proper fill-in-middle support
+
+Use prefix/middle/suffix tokens when metadata is present in GGUF, like f.ex. in [this](https://huggingface.co/CISCai/CodeQwen1.5-7B-Chat-SOTA-GGUF) one.
+
+* fall back to internal prefix/middle/suffix id
+
+In some cases llama.cpp will make a guess at fim tokens, use them if there's no metadata.
+
+* typo--
+
+* don't insert special tokens that are not there in suffix
+
+Note: add_bos is misnamed, it's actually add_special and can cause several special tokens to be added to the token list (the special parameter is actually parse_special).
+
+* don't add/parse any special tokens when using fim
+
+I've left original behavior when no fim tokens are found, but this should perhaps be re-evaluated.
+
+* don't append suffix to prompt_tokens unless fim tokens are detected
+
+* make sure we only do this for fim
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",228949c1f7e1f88c2e24393f45fa4156df7dc0cc,False,llama.py
+77122638b4153e31d9f277b3d905c2900b536632,"fix: Make leading bos_token optional for image chat formats, fix nanollava system message",2a39b9957508c46b49caf83eba3925964545fc2f,False,llama_chat_format.py
+3757328b703b2cd32dcbd5853271e3a8c8599fe7,fix: free last image embed in llava chat handler,77122638b4153e31d9f277b3d905c2900b536632,False,llama_chat_format.py
+561e880654aa4e1311b22577e9149962be0d8ba0,"fix(security): Render all jinja templates in immutable sandbox (#1441)
+
+Chat templates are rendered with ImmutableSandboxedEnvironment in transformers so no need to do otherwise here.
+
+Co-authored-by: Andrei <abetlen@gmail.com>",b454f40a9a1787b2b5659cd2cb00819d983185df,False,llama_chat_format.py
+ac55d0a175115d1e719672ce1cb1bec776c738b1,fix: Clear kv cache to avoid kv bug when image is evaluated first,4badac3a60c6cef16d1249cae6b0c2af94cb9415,False,llama_chat_format.py
+7f59856fa6f3e23f07e12fc15aeb9359dc6c3bb4,fix: Enable CUDA backend for llava. Closes #1324,73165021bbe888d58ce1adc66a2bcd6a0ecf10dd,False,"CMakeLists.txt, Makefile"
+1547202b77c0932e36b6b3b8319c54d62ac2d127,docs: Fix typo in README.md (#1444),7f59856fa6f3e23f07e12fc15aeb9359dc6c3bb4,False,README.md
+3f8e17af63db75116bb5a93b2d12cf3407e8561e,fix(ci): Use version without extra platform tag in pep503 index,3c19faa0d4dc249e5dfdd9e3b79fe7d911ea0bfc,False,releases-to-pep-503.sh
+5212fb08ae69a721b2ced4e5e8b96ce642219e16,"feat: add MinTokensLogitProcessor and min_tokens argument to server (#1333)
+
+* implement min_tokens
+
+* set default to 0
+
+* pass min_tokens
+
+* fix
+
+* remove copy
+
+* implement MinTokensLogitsProcessor
+
+* format
+
+* fix condition",389e09c2f55a9ac659fd64fada56cf750a7a378b,False,"llama.py, app.py, types.py"
+d99a6ba607a4885fb00e63e967964aa41bdbbbcb,fix: segfault for models without eos / bos tokens. Closes #1463,e811a8106626627f92949cb43ee9ff23ba28a286,False,llama.py
+9e8d7d55bd9873d10c23a78a954a3063a5e995c0,fix(docs): Fix link typo,ec43e8920f2231639bea33d3db6651841bcec45c,False,README.md
+2d8996414706c0bb69fae06ddf7f092f27790fe7,docs: Fix table formatting,9e8d7d55bd9873d10c23a78a954a3063a5e995c0,False,README.md
+c564007ff6c93d3408031db9562de13d50112707,"chore(deps): bump pypa/cibuildwheel from 2.18.0 to 2.18.1 (#1472)
+
+updated-dependencies:
+- dependency-name: pypa/cibuildwheel
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Andrei <abetlen@gmail.com>",454c9bb1cb3a58ecc37b58abeff6f245e3b8f316,False,build-and-release.yaml
+2907c26906272a333ab913054f7ae7cf2bbd94ed,misc: Update debug build to keep all debug symbols for easier gdb debugging,c26004b1be20c485ea547a87b3871551f6a8774c,False,Makefile
+df45a4b3fe46e72664bda87301b318210c6d4782,fix: fix string value kv_overrides. Closes #1487,10b7c50cd2055db575405b8ab3bd9c07979d557a,False,"llama.py, model.py"
+91d05aba469e9ce4632995b8f41e7c3b3c3518a5,fix: adjust kv_override member names to match llama.cpp,df45a4b3fe46e72664bda87301b318210c6d4782,False,llama_cpp.py
+165b4dc6c188f8fda2fc616154e111f710484eba,fix: Fix typo in Llama3VisionAlphaChatHandler. Closes #1488,91d05aba469e9ce4632995b8f41e7c3b3c3518a5,False,llama_chat_format.py
+af3ed503e9ce60fe6b5365031abad4176a3536b3,"fix: Use numpy recarray for candidates data, fixes bug with temp < 0",2d8996414706c0bb69fae06ddf7f092f27790fe7,False,_internals.py
+6b018e00b15c18f0c72d85bdc64ee92f69b036ed,misc: Improve llava error messages,a6457ba74b0cd10c1c49db1acc1dd48d2c5991dc,False,llama_chat_format.py
+ae5682f500623383a3676fec17aec19330ead67e,"fix: Disable Windows+CUDA workaround when compiling for HIPBLAS (#1493)
+
+* Disable Windows+CUDA workaround when compiling for HIPBLAS
+
+* fix spacing
+
+* change condition to check for Windows & CUDA
+
+Co-authored-by: Andrei <abetlen@gmail.com>
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",cd3f1bb387fb351fab710d4eb10b13fd87e4aa36,False,CMakeLists.txt
+027f7bc67890f1de801407fbbb608c182e2ad286,"fix: Avoid duplicate special tokens in chat formats (#1439)
+
+* Templates sometimes have BOS in them, remove duplicate
+
+* tokenize chat format prompts before completion
+
+This is to ensure that we don't duplicate any special tokens.
+
+Hopefully I amended the existing formats correctly?
+
+* updated comment
+
+* corrected a few
+
+* add some missing internals
+
+* proper bos/eos detection
+
+* just let tokenizer do the job
+
+* typo--
+
+* align test with new response
+
+* changed to a warning
+
+* move to another PR
+
+* Use python warnings module
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",951e39caf96d65d05d341ebf617b17b5f2a5bd7f,False,"_internals.py, llama.py, llama_chat_format.py, test_llama_chat_format.py"
+6e0642ca195e2716e6e1bfa05d2b76f1e2dae0a3,"fix: fix logprobs when BOS is not present (#1471)
+
+* Fix lobprobs when BOS is not present
+
+* Fix logprobs when bos is not available",027f7bc67890f1de801407fbbb608c182e2ad286,False,llama.py
+dbcf64cf0796c27a241991ef6fd0e52283eeb462,"feat: Support SPM infill (#1492)
+
+* Support SPM infill
+
+* typo--
+
+* one less layer of parenthesis necessary
+
+* new required internals
+
+* manually add bos/eos if model requires it
+
+* add bos even when unknown
+
+This is identical behaviour to llama.cpp
+
+I guess any model that doesn't use BOS is recent enough to have the add_bos_token metadata.
+
+* don't add bos/eos on non-infill pre-tokenized prompt
+
+* add tokenizer hack to remove leading space in suffix
+
+* I keep forgetting metadata are strings
+
+* check if bos exists
+
+* add example
+
+* add cls/sep instead of bos/eos for WPM vocab
+
+* simplify
+
+* color-code filtered suffix
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",e342161371c85fa1bd68dca2727cd633480a6524,False,"high_level_api_infill.py, _internals.py, llama.py"
+320a5d7ea5ebcc5a8dc114d9bdf7c584537b04b0,"feat: Add `.close()` method to `Llama` class to explicitly free model from memory (#1513)
+
+* feat: add explicit methods to free model
+
+This commit introduces a `close` method to both `Llama` and `_LlamaModel`,
+allowing users to explicitly free the model from RAM/VRAM.
+
+The previous implementation relied on the destructor of `_LlamaModel` to free
+the model. However, in Python, the timing of destructor calls is unclear—for
+instance, the `del` statement does not guarantee immediate invocation of the
+destructor.
+
+This commit provides an explicit method to release the model, which works
+immediately and allows the user to load another model without memory issues.
+
+Additionally, this commit implements a context manager in the `Llama` class,
+enabling the automatic closure of the `Llama` object when used with the `with`
+statement.
+
+* feat: Implement ContextManager in _LlamaModel, _LlamaContext, and _LlamaBatch
+
+This commit enables automatic resource management by
+implementing the `ContextManager` protocol in `_LlamaModel`,
+`_LlamaContext`, and `_LlamaBatch`. This ensures that
+resources are properly managed and released within a `with`
+statement, enhancing robustness and safety in resource handling.
+
+* feat: add ExitStack for Llama's internal class closure
+
+This update implements ExitStack to manage and close internal
+classes in Llama, enhancing efficient and safe resource
+management.
+
+* Use contextlib ExitStack and closing
+
+* Explicitly free model when closing resources on server
+
+---------
+
+Co-authored-by: Andrei Betlen <abetlen@gmail.com>",dbcf64cf0796c27a241991ef6fd0e52283eeb462,False,"_internals.py, llama.py, model.py"
+4c1d74c0aecb5fe263674cc761573654b16d4c20,fix: Make destructor to automatically call .close() method on Llama class.,f4491c4903f791b74de9e98e9dc03b87fcc9dfbb,False,"_internals.py, llama.py"
+bf5e0bb4b151f4ca2f5a21af68eb832a96a79d75,fix(server): Update `embeddings=False` by default. Embeddings should be enabled by default for embedding models.,117cbb2f531eee1db284440097866be7d7b153c4,False,settings.py
+73ddf297bea8769ae0d745bb8b88e1b059edb92e,fix(ci): Fix the CUDA workflow (#1551),bf5e0bb4b151f4ca2f5a21af68eb832a96a79d75,False,build-wheels-cuda.yaml
+139774b8b0a0d15101c60fbe5dab5fa3e4428b95,fix: Update shared library rpath,92bad6e51097fb10a39e5c8538ccb5095b475633,False,CMakeLists.txt
+d5f6a15a9b390807b7d7e023b1d7363294dc02f3,fix: force $ORIGIN rpath for shared library files,139774b8b0a0d15101c60fbe5dab5fa3e4428b95,False,CMakeLists.txt
+e51f200f2c2faea42286828a90ad4d838830e7a2,fix: Fix installation location for shared libraries,d5f6a15a9b390807b7d7e023b1d7363294dc02f3,False,CMakeLists.txt
+73fe013a4857962c60c6cb16c330cece639fb8ac,fix: Fix RPATH so it works on macos,e51f200f2c2faea42286828a90ad4d838830e7a2,False,CMakeLists.txt
+dc20e8c342264b950c0cb3f8d7ba816fba15cfc8,"fix: Copy dependencies for windows
+
+fix: :(
+
+fix
+
+fix
+
+fix: Copy runtime dlls on windows
+
+fix: Add explicit copy command for windows dlls
+
+fix
+
+fix
+
+fix: >:(
+
+fix
+
+fix
+
+fix
+
+fix
+
+Update path on windows
+
+check dll dependancies
+
+fix: Update PATH on win32
+
+ci: Update test.yaml",73fe013a4857962c60c6cb16c330cece639fb8ac,False,"test.yaml, CMakeLists.txt, llama_cpp.py"
+296304b60bb83689659883c9cc24f4c074dd88ff,fix(server): Fix bug in FastAPI streaming response where dependency was released before request completes causing SEGFAULT,dc20e8c342264b950c0cb3f8d7ba816fba15cfc8,False,app.py
+4fb6fc12a02a68884c25dd9f6a421cacec7604c6,fix(ci): Use LLAMA_CUDA for cuda wheels,b4cc9234748cb4bb96db1175a143139d6b7d8557,False,build-wheels-cuda.yaml
+387d01d94581dbcb1288304094bb1acee5ca24ae,fix(misc): Fix type errors,4fb6fc12a02a68884c25dd9f6a421cacec7604c6,False,app.py
+3a551eb5263fdbd24b36d7770856374c04e92788,fix(ci): Update macos image (macos-11 is removed),8992a1a6467322bc8be28b74efa9e6a38d4c33b1,False,build-and-release.yaml
+157d91359d5d51cee5a2f44fd9f54734603d74bc,fix: update token_to_piece,62804eeb12322ab167c22bc1d2dea10175e90029,False,_internals.py
+1a55417455660cd626e8e8a37a19659f97c28ef1,fix: Update LLAMA_ flags to GGML_ flags,218d3610ae6e8f4849eb7b7661a0239ef3351aea,False,CMakeLists.txt
+09a4f78e05f43fcd93efc82cfddca250af1bad4d,fix(ci): Update LLAMA_ flags to GGML_,1a55417455660cd626e8e8a37a19659f97c28ef1,False,"build-wheels-cuda.yaml, build-wheels-metal.yaml, test.yaml"
+0481a3a8e124b9c7eb5413930cb0597215889f3a,fix(docs): Update LLAMA_ flags to GGML_ flags,09a4f78e05f43fcd93efc82cfddca250af1bad4d,False,"README.md, macos.md"
+fccff8015eb8880e826d407321f5fbf7bd8dd4c3,fix(docs): Remove kompute backend references,0481a3a8e124b9c7eb5413930cb0597215889f3a,False,README.md
+276ea28a3f665ac856aa5ac5ee0af8bcbc333ed2,fix(misc): Update LLAMA_ flags to GGML_,fccff8015eb8880e826d407321f5fbf7bd8dd4c3,False,Makefile
+14760c63ed6dd7e518efd87142810911ea73b6e2,"chore(deps): bump pypa/cibuildwheel from 2.19.1 to 2.19.2 (#1568)
+
+Bumps [pypa/cibuildwheel](https://github.com/pypa/cibuildwheel) from 2.19.1 to 2.19.2.
+- [Release notes](https://github.com/pypa/cibuildwheel/releases)
+- [Changelog](https://github.com/pypa/cibuildwheel/blob/main/docs/changelog.md)
+- [Commits](https://github.com/pypa/cibuildwheel/compare/v2.19.1...v2.19.2)
+
+---
+updated-dependencies:
+- dependency-name: pypa/cibuildwheel
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Andrei <abetlen@gmail.com>",aaf4cbe81c4387a6afe264843649545be9ead669,False,"build-and-release.yaml, build-wheels-metal.yaml"
+c1ae81554f52f81b6027e36ae0a056dca9819c3c,fix(misc): Format,b77e5070291c205034ba461b05c13f5a271e686f,False,"server.py, local.py, server.py, main.py, fastapi_server.py, high_level_api_infill.py, Chat.py, Miku.py, ReasonAct.py, common.py, low_level_api_chat_cpp.py, low_level_api_llama_cpp.py, quantize.py, util.py, Batching.ipynb, Clients.ipynb, Functions.ipynb, Guidance.ipynb, Multimodal.ipynb, OpenHermesFunctionCalling.ipynb, PerformanceTuning.ipynb, llm.py, _internals.py, _utils.py, llama.py, llama_cache.py, llama_chat_format.py, llama_cpp.py, llama_grammar.py, llama_tokenizer.py, llama_types.py, __main__.py, app.py, settings.py, types.py"
+08f2bb36fefdc63559da12707ee830097447f29a,fix(minor): Minor ruff fixes,c1ae81554f52f81b6027e36ae0a056dca9819c3c,False,"_internals.py, llama.py, llama_chat_format.py"
+66d5cddbc31976636cf560e5b0b86e4333e85f2b,"fix(server): Use split_mode from model settings (#1594)
+
+Co-authored-by: Andrei <abetlen@gmail.com>",7613d23db7bc3cfce7d4123f220dcfa6657236ee,False,model.py
+797f54c3171a8aa56b83459651ca8ecc7b3bdf26,"fix(docs): Update README.md typo (#1589)
+
+Missing ll",66d5cddbc31976636cf560e5b0b86e4333e85f2b,False,README.md
+070047662fe6261a32eaae0b380b52119d9af54e,"fix: Change repeat_penalty to 1.0 to match llama.cpp defaults (#1590)
+
+* reapply changes after sync with main branch
+
+* change repeat_penalty to 1.0 to match llama.cpp defaults
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",797f54c3171a8aa56b83459651ca8ecc7b3bdf26,False,"_internals.py, llama.py"
+9ed6b2727c0790a106d4be8c4d25b1d6eceff050,fix: Correcting run.sh filepath in Simple Docker implementation (#1626),dccb148580e4794879cd66ff6c5bea6af95a66e2,False,Dockerfile
+8297a0d32ea1b5d88451a1805323a0a4bde466b2,fix(docker): Update Dockerfile build options from `LLAMA_` to `GGML_` (#1634),0b1a8d8eff24595554513f0586929cba3e583bc2,False,Dockerfile
+ac0217404c72a66bd47a84fa741a09cf712b8975,fix(docker): Fix GGML_CUDA param (#1633),8297a0d32ea1b5d88451a1805323a0a4bde466b2,False,Dockerfile
+8a12c9f34680c4bd3e6c84557f386a7253b8fbbe,fix(docker): Update Dockerfile BLAS options (#1632),ac0217404c72a66bd47a84fa741a09cf712b8975,False,Dockerfile
+1f0b9a2872065a89c16a4567b561ddd10f2533fe,fix : Missing LoRA adapter after API change  (#1630),8a12c9f34680c4bd3e6c84557f386a7253b8fbbe,False,llama.py
+5575fedd33141ffdeb87304da3b1225da58db76a,"fix: llama_grammar_accept_token arg order (#1649)
+
+Old was:
+llama_grammar_accept_token(ctx, grammar, token)
+
+Now this is:
+llama_grammar_accept_token(grammar, ctx, token)",f7b9e6d42981bb75106699e0712a6378c39ef92c,False,_internals.py
+dff186cc5911a03c1c2de2505ab467c419aa6821,"feat: Ported back new grammar changes from C++ to Python implementation (#1637)
+
+* Backported . (any chat) from llama.cpp
+
+* unfinished {count,optionalmax)
+
+* implemented slice function in std:vector
+
+* fixed mistake done while reading
+
+* ported https://github.com/ggerganov/llama.cpp/pull/7194
+
+* multiple fixes, var copy
+
+* Rewrite LlamaGrammar internals in python style
+
+* bugfix
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",5575fedd33141ffdeb87304da3b1225da58db76a,False,"llama_cpp.py, llama_grammar.py"
+9cad5714ae6e7c250af8d0bbb179f631368c928b,fix: Include all llama.cpp source files and subdirectories,a07b337241264ab3b5cadf14b8fd81d1729b86e8,False,pyproject.toml
+e966f3bcc1296fae7ba0d490eb12bf8ce3ced9fb,"feat: Add more detailed log for prefix-match (#1659)
+
+Co-authored-by: Andrei <abetlen@gmail.com>",84321162f8cad3e1caf552d7f0b18bc869e2cebf,False,llama.py
+0998ea0deea076a547d54bd598d6b413b588ee2b,fix: grammar prints on each call. Closes #1666,bfb42b7d7fda4582086f720176064877c30d9083,False,llama_grammar.py
+7aaf7015800b98fd246b4c747e59d766318dec71,fix: typo,0998ea0deea076a547d54bd598d6b413b588ee2b,False,llama.py
+95a1533172b7d31bf2fa9a54b4f2a9776fbd4c45,fix: Added back from_file method to LlamaGrammar (#1673),4244151d7a27a29d8ac56dfbdc7ae10b68defaa5,False,llama_grammar.py
+9bab46f643570a29d356337eb5ab995af8862aea,"fix: only print 'cache saved' in verbose mode (#1668)
+
+Co-authored-by: Andrei <abetlen@gmail.com>",95a1533172b7d31bf2fa9a54b4f2a9776fbd4c45,False,llama.py
+78e35c4998f3209cb70c188a47cffd17c1f12bce,fix: missing dependencies for test (#1680),63d65acabc7d7402cdb85926a70b2ef81b472ac4,False,pyproject.toml
+3c7501b35755205d1df70181cd46e769ec2e9790,fix: Llama.close didn't free lora adapter (#1679),78e35c4998f3209cb70c188a47cffd17c1f12bce,False,llama.py
+e251a0bd7d05f993f19e79e3f8328e4d3b41110a,fix: Update name to MiniCPMv26ChatHandler,f70df824985d875226793b94dacc0c302a4256b2,False,llama_chat_format.py
+c68e7fbedfff8c385167a3d5232ad6a4c12597f1,fix: pull all gh releases for self-hosted python index,e251a0bd7d05f993f19e79e3f8328e4d3b41110a,False,"generate-index-from-release.yaml, get-releases.sh, releases-to-pep-503.sh"
+45001ac550dc6360b4809dd7564d3304d4ad8fa6,misc(fix): Update CHANGELOG,077ecb6771fbd373d5507444f6e0b6e9bb7cf4e8,False,CHANGELOG.md
+d981d32dac3d35b39cc164a10b4edc11cc5b89db,"feat: Enable detokenizing special tokens with `special=True` (#1596)
+
+* enable detokenizing special tokens
+
+* enable skipping_special_tokens in hf_tokenizer detokenize()
+
+* process prev_tokens
+
+* fix doc strings
+
+* Revert changes to LlamaTokenizer prev_tokens and set special to False by default
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",9cba3b8198c5f8d3c3bd12b5ddf5c32838c25040,False,"llama.py, llama_tokenizer.py"
+98eb092d3c6e7c142c4ba2faaca6c091718abbb3,fix: Use system message in og qwen format. Closes #1697,d981d32dac3d35b39cc164a10b4edc11cc5b89db,False,llama_chat_format.py
+f8fcb3ea3424bcfba3a5437626a994771a02324b,"feat: Update sampling API for llama.cpp (#1742)
+
+* Initial samplng api update
+
+* Fix logger
+
+* Update tests
+
+* Update
+
+* Remove seed
+
+* Add sampling chain
+
+* Remove unnused test
+
+* Use Qwen2 0.5B for ci tests
+
+* Fix typo
+
+* Fix typo
+
+* Update cache version
+
+* Use real model for tests
+
+* Add huggingface-hub as a test dependency
+
+* Remove RUST_LOG=trace
+
+* Add actual logit processor test",a4e1451abe02c02fc9c831abb591d0559a54b849,False,"test.yaml, _internals.py, _logger.py, llama.py, llama_cpp.py, llama_grammar.py, pyproject.toml, test_llama.py, test_llama_grammar.py, llama.cpp"
+22cedad8a9f010bdea6186ee564da7aaa21b6684,"fix: Fix memory allocation of ndarray (#1704)
+
+* Fix memory allocation of ndarray
+
+* Add basic LlamaState tests
+
+* Improve LlamaState test and fix rng / seed
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",9b64bb5b137385cdf535598df5b2c34ed459450f,False,"llama.py, test_llama.py"
+29afcfdff5e75d7df4c13bad0122c98661d251ab,fix: Don't store scores internally unless logits_all=True. Reduces memory requirements for large context. Closes #1542,22cedad8a9f010bdea6186ee564da7aaa21b6684,False,llama.py
+49b1e7379f5bb308acdba470e561f280008d8f15,"docs: Add cuda 12.5 to README.md (#1750)
+
+Typo fix
+
+Co-authored-by: Andrei <abetlen@gmail.com>",6c44a3f36b089239cb6396bb408116aad262c702,False,README.md
+8e07db0f87f2e0cd543f1449a5139b7026a19e9f,fix: install build dependency,b3dfb420e79fcdb326bc3bac861f73a152380946,False,publish.yaml
+65222bc4931e8d5cf637a8d5f966da2f46897837,fix: install build dependency,8e07db0f87f2e0cd543f1449a5139b7026a19e9f,False,build-and-release.yaml
+9992c5084a3df2f533e265d10f81d4269b97a1e6,fix: Fix speculative decoding,65222bc4931e8d5cf637a8d5f966da2f46897837,False,llama.py
+e975dabf74b3ad85689c9a07719cbb181313139b,fix: Additional fixes for speculative decoding,11d9562fd63473dbf4ec91d942ca5f197deec462,False,llama.py
+9d06e36c00aea381dd995abc800ce9727da13a82,fix(ci): Explicitly install arm64 python version,7ba257e5dac58f8796a12260776f27fd989a1182,False,test.yaml
+fb0b8fefd41dc8c467b0e353638f7345254274b5,fix(ci): Explicitly set cmake osx architecture,9d06e36c00aea381dd995abc800ce9727da13a82,False,CMakeLists.txt
+72ed7b8855a168a454026b98c7f86a452524a7d1,fix(ci): Explicitly test on arm64 macos runner,fb0b8fefd41dc8c467b0e353638f7345254274b5,False,test.yaml
+8988aaf7f64a4ffbe30fb1b94d786848ea1efd3c,fix(ci): Use macos-14 runner,72ed7b8855a168a454026b98c7f86a452524a7d1,False,test.yaml
+f11a781d86c914ab12dc620edf64c049c6fb0ee7,fix(ci): Use macos-13 runner,8988aaf7f64a4ffbe30fb1b94d786848ea1efd3c,False,test.yaml
+9a09fc78487b08423f4e2c9f02b7bc308dc0e2e7,fix(ci): Debug print python system architecture,f11a781d86c914ab12dc620edf64c049c6fb0ee7,False,test.yaml
+a412ba5539be6a5499acfcb0a2c234665fcbda11,fix(ci): Update config,9a09fc78487b08423f4e2c9f02b7bc308dc0e2e7,False,test.yaml
+df05096fc56347efe14ee550f065a1b15933c322,fix(ci): Install with regular pip,a412ba5539be6a5499acfcb0a2c234665fcbda11,False,test.yaml
+1cd3f2cc6aceaa3167c943eb33b4076ae7a9ba53,fix(ci): gg,df05096fc56347efe14ee550f065a1b15933c322,False,test.yaml
+b34f20046b9fc058ed8581291a724c6723b06fe4,fix(ci): Use python3,1cd3f2cc6aceaa3167c943eb33b4076ae7a9ba53,False,test.yaml
+d8cc231fd00b67528e7e4563c2b4c514acbcd8f9,fix(ci): Use default architecture chosen by action,b34f20046b9fc058ed8581291a724c6723b06fe4,False,test.yaml
+d5d50990d016333982ff350c9c151efe5732d76b,fix(ci): Update CMakeLists.txt for macos,d8cc231fd00b67528e7e4563c2b4c514acbcd8f9,False,CMakeLists.txt
+4f17ae5af073f3741be7235f86e2b183db62a260,"fix(ci): Remove cuda version 12.5.0 incompatibility with VS (#1838)
+
+Co-authored-by: Andrei <abetlen@gmail.com>",d5d50990d016333982ff350c9c151efe5732d76b,False,build-wheels-cuda.yaml
+991d9cde1b81dfdda4d3117b508c16c6fe7dbdca,fix(ci): Remove CUDA 12.5 from index,4f17ae5af073f3741be7235f86e2b183db62a260,False,generate-index-from-release.yaml
+2523472c3eccb9ab9277117cc4ff705212b6888a,fix: Fix pickling of Llama class by setting seed from _seed member. Closes #1769,991d9cde1b81dfdda4d3117b508c16c6fe7dbdca,False,llama.py
+fa04cdc497e2c72888cccf6268836fe3291c3d42,"fix logit-bias type hint (#1802)
+
+`Optional[Dict[str, float]]` --> `Optional[Dict[int, float]]`",ddac04c78e504196207292aeca4c3adccc655a88,False,llama.py
+4192210232ee20ceb028ebd0ee68a6b964f5ffc1,fix: make content not required in ChatCompletionRequestAssistantMessage (#1807),38fbd2968d3e937c9f4157a54372b02fa527233b,False,llama_types.py
+77a12a39663bbe5a5d22a7cc3d5d4f1c591c2851,"fix: Re-add suport for CUDA 12.5, add CUDA 12.6 (#1775)
+
+Add support for Cuda 12.6.1
+Update version of Cuda 12.5.0 to 12.5.1
+
+Co-authored-by: Andrei <abetlen@gmail.com>",4192210232ee20ceb028ebd0ee68a6b964f5ffc1,False,build-wheels-cuda.yaml
+073b7e421e419ec389d8c064bbdae26c482ec17c,"fix: added missing exit_stack.close() to /v1/chat/completions (#1796)
+
+* fix: added missing exit_stack.close() to /v1/chat/completions
+
+* fix: added missing exit_stack.close() to /v1/completions",77a12a39663bbe5a5d22a7cc3d5d4f1c591c2851,False,"app.py, errors.py"
+9bd0c95424aad6a80a7305761b465006af3dde0d,"fix: Avoid thread starvation on many concurrent requests by making use of asyncio to lock llama_proxy context (#1798)
+
+* fix: make use of asyncio to lock llama_proxy context
+
+* fix: use aclose instead of close for AsyncExitStack
+
+* fix: don't call exit stack close in stream iterator as it will be called by finally from on_complete anyway
+
+* fix: use anyio.Lock instead of asyncio.Lock
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",073b7e421e419ec389d8c064bbdae26c482ec17c,False,app.py
+1ea615424b7647a56946ce4fc3ea72b6ebaa867c,fix(docs): Update development instructions (#1833),9bd0c95424aad6a80a7305761b465006af3dde0d,False,README.md
+d610477a0659fd7f56c5712adccebde4135a250c,"fix(examples): Refactor Batching notebook to use new sampler chain API (#1793)
+
+- Replaced deprecated llama_sample_token with llama_sampler_sample
+- Updated llama_token_to_piece signature to include lstrip and special arguments
+- Changed llama_load_model_from_file to use positional argument for params (currently does not accept a keyword argument for it)",1ea615424b7647a56946ce4fc3ea72b6ebaa867c,False,Batching.ipynb
+4f0ec659f9519d3009873f6adf6aa8af5ab32d8b,"fix: chat API logprobs format (#1788)
+
+* fix: chat API logprobs format
+
+* Fix optional properties",d610477a0659fd7f56c5712adccebde4135a250c,False,"Makefile, llama_chat_format.py, llama_types.py"
+ca808028bd16b8327bd84128d48015a4b1304690,fix(ci): hotfix for wheels,a9fe0f872527ffc1bf64e125b7996ec4dfa598eb,False,"build-wheels-cuda.yaml, build-wheels-metal.yaml, generate-index-from-release.yaml"
+ea4d86ac25e0f39370ff3f54550387a02467ab77,fix(ci): update macos runner image to non-deprecated version,002f58300fdaf865cf1d305b3721c5d96003c440,False,build-and-release.yaml
+afedfc888462f9a6e809dc9455eb3b663764cc3f,fix: add missing await statements for async exit_stack handling (#1858),ea4d86ac25e0f39370ff3f54550387a02467ab77,False,app.py
+e8f14ceff9b3279c67368d85f9457bb27168d126,"fix: streaming resource lock (#1879)
+
+* fix: correct issue with handling lock during streaming
+
+move locking for streaming into get_event_publisher call so it is locked and unlocked in the correct task for the streaming reponse
+
+* fix: simplify exit stack management for create_chat_completion and create_completion
+
+* fix: correct missing `async with` and format code
+
+* fix: remove unnecessary explicit use of AsyncExitStack
+
+fix: correct type hints for body_model
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",1d5f5340e49d90bc097c1f75605a4dd7408c2378,False,app.py
+14879c7819eb023a6a272e0f18aca887ae605c0f,fix(ci): Fix the CUDA workflow (#1894),0b89fe48ad26ffcff76451bd87642d916a1a3385,False,build-wheels-cuda.yaml
+4442ff8e0a09feafcf7c91045ebbe0ba6f026feb,"fix: error showing time spent in llama perf context print (#1898)
+
+* feat: Sync with llama.cpp
+
+Add `no_perf` field to `llama_context_params` to optionally disable performance timing measurements.
+
+* fix: Display performance metrics by default
+
+---------
+
+Co-authored-by: Andrei <abetlen@gmail.com>",14879c7819eb023a6a272e0f18aca887ae605c0f,False,"llama.py, llama_cpp.py"
+b1d23df0bbd327b774083b5cf88e67ca0dd52b92,hotfix: Disable curl support,cb2edb9c9fef90fe680e528fadc86806c6f385e5,False,CMakeLists.txt
+51dce7417caac2f7e5ef56ba6329a8de760ef106,"misc: Fix support for new parameters, deprecate rpc_servers parameter",0d475d7bdabd4d57e1be12081c327b21bf5fa1f1,False,llama.py
+5a635f49d0acc61ca2d5a0c2d9a762bd093c4361,fix(minor): Fix type hint for older versions of python,51dce7417caac2f7e5ef56ba6329a8de760ef106,False,llama.py
+0dec788309dd9dcf70cecf3564d85c736d2ff61e,fix: Fix missing deprecated symbols on windows with missing LLAMA_API prefix in header file,5a635f49d0acc61ca2d5a0c2d9a762bd093c4361,False,CMakeLists.txt
+07a979f9077f28b180f4102b9f089246327b96df,fix: Use num_threads from llama model for mtmd,cd548bd0f14210627798237d5c2ea78acfb88ccb,False,llama_chat_format.py
+9e5a4eaa84156084ed7bbb91e6efcc91dc6217bc,fix: Update reference to  in Llama.embed. Closes #2037,9770b8405fb05ed2599dcd3941e4db54d861c12e,False,"llama.py, test_llama.py"
+ae54cde83aafbbef6d203fa18627a7f6b97b705f,fix(ci): Update cuda build action to use ubuntu 22.04,9e5a4eaa84156084ed7bbb91e6efcc91dc6217bc,False,build-wheels-cuda.yaml
+083fcf657dc36e0614f77c0ca468429a876a0862,fix(ci): Add git to package list,ae54cde83aafbbef6d203fa18627a7f6b97b705f,False,Dockerfile
+11d28df7d86c7ae34816cf68fc0ca1ac5023b59d,fix(ci): Remove macos-13 builds to fix cross compilation error,083fcf657dc36e0614f77c0ca468429a876a0862,False,build-wheels-metal.yaml
+82ad829c4c95af4435c30cd07dfa51025e404712,fix(ci): update runners for cpu builds,1580839fe8fa01324a0d33bc52d63279df368eec,False,build-and-release.yaml
+7011bc198ddc6a3fb2756c554915d4137893e21c,fix(ci): Update docker runner,82ad829c4c95af4435c30cd07dfa51025e404712,False,build-docker.yaml
+98fda8cdf9097a5cd8d59347ea4b8e7012f32a8a,fix(ci): Temporarily disable windows cuda wheels,b39e9d4518e1d747dc02fd3bb611ea3d22a9393e,False,build-wheels-cuda.yaml
+cce48873166e6b6fbfe0d944a6184ef11858e735,fix(ci): Fix macos cpu builds,8866fbd7159736d776e1269ce778872a20e25cc2,False,build-and-release.yaml
+c8579d767aa53c48221f409c49df03e4019ed771,fix: Better chat format for Qwen2.5-VL (#2040),a99fd214dd0b7b97f2cd5d22ae4c7c91236aec6c,False,llama_chat_format.py
+30ddd56e827e7fef6d5020809c574bdc0e166196,fix: rename op_offloat to op_offload in llama.py (#2046),af637928db7351e030011085f818b034c6efc047,False,llama.py
